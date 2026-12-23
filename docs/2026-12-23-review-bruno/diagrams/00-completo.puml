@@ -1,0 +1,99 @@
+@startuml
+!theme plain
+skinparam shadowing false
+skinparam defaultFontName Inter
+skinparam classAttributeIconSize 0
+hide circle
+hide methods
+skinparam nodesep 40
+skinparam ranksep 60
+title SesiLab · Mapa do banco de dados
+
+entity "**inventario**" as inventario #DCFCE7
+entity "**totem**" as totem #FEF3C7
+entity "**unidade**" as unidade #EFF6FF
+entity "**icone**" as icone #EFF6FF
+entity "**local**" as local #EFF6FF
+entity "**lote**" as lote #DCFCE7
+entity "**oficina_material**" as oficina_material #FEF3C7
+entity "**categoria_local**" as categoria_local #EFF6FF
+entity "**importacao_arquivo**" as importacao_arquivo #F1F5F9
+entity "**movimentacao**" as movimentacao #DCFCE7
+entity "**saldo**" as saldo #DCFCE7
+entity "**importacao_linha**" as importacao_linha #F1F5F9
+entity "**categoria_item**" as categoria_item #EFF6FF
+entity "**tipo_local**" as tipo_local #EFF6FF
+entity "**evento_auditoria**" as evento_auditoria #F1F5F9
+entity "**inventario_item**" as inventario_item #DCFCE7
+entity "**agendamento**" as agendamento #FEF3C7
+entity "**bem_patrimonial**" as bem_patrimonial #DCFCE7
+entity "**link_acesso**" as link_acesso #F1F5F9
+entity "**item**" as item #EFF6FF
+entity "**ambiente**" as ambiente #EFF6FF
+entity "**tentativa_bloqueada**" as tentativa_bloqueada #DCFCE7
+entity "**usuario**" as usuario #F1F5F9
+entity "**oficina**" as oficina #FEF3C7
+entity "**importacao**" as importacao #F1F5F9
+entity "**turma**" as turma #FEF3C7
+entity "agendamento" as agendamento__movimentacao #FFFFFF;line.dashed
+entity "item" as item__importacao_linha #FFFFFF;line.dashed
+entity "item" as item__inventario_item #FFFFFF;line.dashed
+entity "item" as item__oficina_material #FFFFFF;line.dashed
+entity "item" as item__tentativa_bloqueada #FFFFFF;line.dashed
+entity "local" as local__bem_patrimonial #FFFFFF;line.dashed
+entity "local" as local__movimentacao #FFFFFF;line.dashed
+entity "local" as local__tentativa_bloqueada #FFFFFF;line.dashed
+entity "totem" as totem__movimentacao #FFFFFF;line.dashed
+
+inventario ||--o{ inventario_item
+totem__movimentacao |o--o{ movimentacao
+totem |o--o{ evento_auditoria
+totem |o--o{ agendamento
+totem ||--o{ tentativa_bloqueada
+unidade ||--o{ item
+icone ||--o{ local
+local ||--o{ inventario
+local__movimentacao |o--o{ movimentacao : 2 colunas
+local ||--o{ saldo
+local__bem_patrimonial ||--o{ bem_patrimonial
+local |o--o{ item
+local__tentativa_bloqueada ||--o{ tentativa_bloqueada
+lote |o--o{ movimentacao
+lote ||--o{ saldo
+lote |o--o{ inventario_item
+categoria_local ||--o{ local
+importacao_arquivo ||--o{ importacao_linha
+movimentacao |o--o| movimentacao
+movimentacao |o--o{ importacao_linha
+movimentacao |o--o| inventario_item
+categoria_item |o--o{ item
+tipo_local ||--o{ local
+agendamento__movimentacao |o--o{ movimentacao
+agendamento ||--o{ tentativa_bloqueada
+bem_patrimonial |o--o{ movimentacao
+item ||--o{ lote
+item__oficina_material ||--o{ oficina_material
+item ||--o{ movimentacao
+item ||--o{ saldo
+item__importacao_linha |o--o{ importacao_linha
+item__inventario_item ||--o{ inventario_item
+item ||--o{ bem_patrimonial
+item__tentativa_bloqueada ||--o{ tentativa_bloqueada
+ambiente ||--o{ totem
+ambiente ||--o{ local
+ambiente |o--o{ evento_auditoria
+ambiente ||--o{ agendamento
+ambiente ||--o{ oficina
+usuario |o--o{ link_acesso : 2 colunas
+oficina ||--o{ oficina_material
+oficina ||--o{ agendamento
+importacao ||--o{ importacao_arquivo
+turma ||--o{ agendamento
+
+legend bottom left
+  Azul = cadastros · verde = estoque · amarelo = oficinas · cinza = acesso e importação
+  Borda tracejada = a mesma tabela, repetida para as linhas não se cruzarem
+  Quase todas as tabelas apontam para usuario; essas linhas não aparecem aqui
+  As colunas de cada tabela estão nos diagramas 1 a 5
+endlegend
+@enduml

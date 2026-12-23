@@ -1,0 +1,123 @@
+@startuml
+!theme plain
+skinparam shadowing false
+skinparam defaultFontName Inter
+skinparam classAttributeIconSize 0
+hide circle
+hide methods
+skinparam nodesep 40
+skinparam ranksep 60
+left to right direction
+title SesiLab · Estoque: saldo e movimentação
+
+entity "totem" as totem #FFFFFF;line.dashed {
+  * id : bigint <<PK>>
+}
+entity "item" as item #FFFFFF;line.dashed {
+  * id : bigint <<PK>>
+}
+entity "**bem_patrimonial**" as bem_patrimonial <<T21 T31 T32>> #DCFCE7 {
+  * id : bigint <<PK>>
+  --
+  * item_id : bigint <<FK>>
+  * numero_patrimonio : varchar <<UK>>
+  * local_id : bigint <<FK>>
+  * situacao : enum
+  <color:#64748B><size:11>     ATIVO, BAIXADO
+}
+entity "local" as local #FFFFFF;line.dashed {
+  * id : bigint <<PK>>
+}
+entity "**movimentacao**" as movimentacao <<T01 T30 T31 T32 T34>> #DCFCE7 {
+  * id : bigint <<PK>>
+  --
+  * codigo : varchar <<UK>>
+  * tipo : enum
+  <color:#64748B><size:11>     ENTRADA, RETIRADA, TRANSFERENCIA,
+  <color:#64748B><size:11>     AJUSTE, BAIXA, ESTORNO
+  * item_id : bigint <<FK>>
+  lote_id : bigint <<FK>>
+  bem_patrimonial_id : bigint <<FK>>
+  local_origem_id : bigint <<FK>>
+  local_destino_id : bigint <<FK>>
+  * quantidade : decimal
+  quantidade_contada : decimal
+  motivo : enum
+  <color:#64748B><size:11>     PERDA, AVARIA, VENCIMENTO, USO_INTERNO,
+  <color:#64748B><size:11>     CORRECAO_CONTAGEM, CONFERENCIA
+  motivo_estorno : text
+  observacao : text
+  agendamento_id : bigint <<FK>>
+  totem_id : bigint <<FK>>
+  estorno_de_id : bigint <<FK>> <<UK>>
+  usuario_id : bigint <<FK>>
+  chave_idempotente : uuid <<UK>>
+  * registrada_em : timestamp
+}
+note bottom of movimentacao
+  Nunca é editada nem apagada:
+  corrigir = novo ESTORNO.
+  Responsável: usuario, ou totem + agendamento
+  (retirada sem login).
+  chave_idempotente: repetir o envio
+  não conta duas vezes.
+  TRANSFERENCIA: dois locais diferentes.
+  AJUSTE e BAIXA: motivo obrigatório.
+  AJUSTE: quantidade = contada − saldo (código).
+  Lote ou peça, do mesmo item;
+  patrimônio: uma linha por peça.
+end note
+entity "**lote**" as lote <<T30 T31 T32>> #DCFCE7 {
+  * id : bigint <<PK>>
+  --
+  * item_id : bigint <<FK>>
+  * codigo : varchar
+  validade : date
+  ..
+  <<UK>> item_id + codigo
+}
+entity "**saldo**" as saldo <<T20 T22 T52>> #DCFCE7 {
+  * id : bigint <<PK>>
+  --
+  * item_id : bigint <<FK>>
+  * local_id : bigint <<FK>>
+  * lote_id : bigint <<FK>>
+  * quantidade : decimal
+  ..
+  <<UK>> item_id + local_id + lote_id
+}
+note bottom of saldo
+  Nunca fica negativo.
+  O lote é do mesmo item.
+  Só consumível e caixa de oficina;
+  patrimônio é contado em bem_patrimonial.
+  Item sem validade usa um lote
+  com validade vazia.
+end note
+entity "agendamento" as agendamento #FFFFFF;line.dashed {
+  * id : bigint <<PK>>
+}
+entity "local" as local__saldo #FFFFFF;line.dashed
+
+totem |o--o{ movimentacao
+item ||--o{ bem_patrimonial
+item ||--o{ movimentacao
+item ||--o{ lote
+item ||--o{ saldo
+bem_patrimonial |o--o{ movimentacao
+local ||--o{ bem_patrimonial
+local |o--o{ movimentacao : 2 colunas
+local__saldo ||--o{ saldo
+movimentacao |o--o| movimentacao
+lote |o--o{ movimentacao
+lote ||--o{ saldo
+agendamento |o--o{ movimentacao
+
+legend bottom left
+  * = obrigatório · PK = chave primária · FK = chave estrangeira · UK = único
+  <<T21>> = telas do Penpot de onde a tabela saiu
+  Borda tracejada = tabela de outro diagrama, repetida aqui só como referência
+  As FKs para usuario aparecem só como coluna, sem linha
+  Notas = regras. (código) = garantida pelo Java; as outras, por banco-de-dados.sql
+endlegend
+@enduml

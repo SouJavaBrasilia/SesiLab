@@ -1,0 +1,118 @@
+@startuml
+!theme plain
+skinparam shadowing false
+skinparam defaultFontName Inter
+skinparam classAttributeIconSize 0
+hide circle
+hide methods
+skinparam nodesep 40
+skinparam ranksep 60
+title SesiLab · Cadastros e catálogo
+
+entity "**ambiente**" as ambiente <<T61>> #EFF6FF {
+  * id : bigint <<PK>>
+  --
+  * nome : varchar <<UK>>
+  * tipo : enum
+  <color:#64748B><size:11>     INTERNO, DEPOSITO_EXTERNO
+  prefixo : varchar <<UK>>
+  * ativo : boolean
+}
+
+entity "**tipo_local**" as tipo_local <<T61>> #EFF6FF {
+  * id : bigint <<PK>>
+  --
+  * nome : varchar <<UK>>
+  * ativo : boolean
+}
+
+entity "**categoria_local**" as categoria_local <<T61>> #EFF6FF {
+  * id : bigint <<PK>>
+  --
+  * nome : varchar <<UK>>
+  * ativo : boolean
+}
+
+entity "**icone**" as icone <<T61>> #EFF6FF {
+  * id : bigint <<PK>>
+  --
+  * nome : varchar <<UK>>
+  * arquivo_svg : varchar
+  * ativo : boolean
+}
+
+entity "**local**" as local <<T22 T23>> #EFF6FF {
+  * id : bigint <<PK>>
+  --
+  * codigo : varchar <<UK>>
+  * ambiente_id : bigint <<FK>>
+  * tipo_local_id : bigint <<FK>>
+  * categoria_local_id : bigint <<FK>>
+  * icone_id : bigint <<FK>>
+  * acesso : enum
+  <color:#64748B><size:11>     LIVRE, RESTRITO
+  resumo_conteudo : varchar
+  observacoes : text
+  link_conteudo : varchar
+  * ativo : boolean
+}
+
+entity "**categoria_item**" as categoria_item <<T61>> #EFF6FF {
+  * id : bigint <<PK>>
+  --
+  * nome : varchar <<UK>>
+  * ativo : boolean
+}
+
+entity "**unidade**" as unidade <<T61>> #EFF6FF {
+  * id : bigint <<PK>>
+  --
+  * nome : varchar <<UK>>
+  * sigla : varchar
+  * permite_fracao : boolean
+  * ativo : boolean
+}
+
+entity "**item**" as item <<T20 T21 Caixas>> #EFF6FF {
+  * id : bigint <<PK>>
+  --
+  * codigo : varchar <<UK>>
+  * nome : varchar
+  * tipo : enum
+  <color:#64748B><size:11>     CONSUMIVEL, PATRIMONIO, CAIXA_OFICINA
+  * unidade_id : bigint <<FK>>
+  categoria_item_id : bigint <<FK>>
+  local_sugerido_id : bigint <<FK>>
+  descricao : text
+  * perecivel : boolean
+  estoque_minimo : decimal
+  foto : varchar
+  cod_protheus : varchar
+  referencia : varchar
+  * ativo : boolean
+}
+
+note bottom of ambiente
+  Nomes iguais com maiúsculas diferentes
+  são recusados. Vale também para as listas
+  auxiliares, oficina e totem.
+end note
+note bottom of local
+  Só pode ser desativado sem itens (código).
+end note
+
+ambiente ||--o{ local
+tipo_local ||--o{ local
+categoria_local ||--o{ local
+icone ||--o{ local
+unidade ||--o{ item
+categoria_item |o--o{ item
+local |o--o{ item
+
+legend bottom left
+  * = obrigatório · PK = chave primária · FK = chave estrangeira · UK = único
+  <<T21>> = telas do Penpot de onde a tabela saiu
+  As FKs para usuario aparecem só como coluna (sem linha), para o desenho ficar legível
+  Notas = regras. (código) = garantida pelo Java; as outras, por banco-de-dados.sql
+endlegend
+@enduml

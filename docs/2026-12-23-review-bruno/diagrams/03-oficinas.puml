@@ -1,0 +1,105 @@
+@startuml
+!theme plain
+skinparam shadowing false
+skinparam defaultFontName Inter
+skinparam classAttributeIconSize 0
+hide circle
+hide methods
+skinparam nodesep 40
+skinparam ranksep 60
+title SesiLab · Oficinas e agenda
+
+entity "**turma**" as turma <<T40 T11>> #FEF3C7 {
+  * id : bigint <<PK>>
+  --
+  * nome : varchar
+  instituicao : varchar
+  responsavel : varchar
+  email_contato : varchar
+  * ativa : boolean
+}
+
+entity "**oficina**" as oficina <<T41>> #FEF3C7 {
+  * id : bigint <<PK>>
+  --
+  * nome : varchar <<UK>>
+  * ambiente_id : bigint <<FK>>
+  descricao : text
+}
+
+entity "**oficina_material**" as oficina_material <<T41>> #FEF3C7 {
+  * oficina_id : bigint <<PK>> <<FK>>
+  * item_id : bigint <<PK>> <<FK>>
+  --
+  * quantidade_prevista : decimal
+}
+
+entity "**totem**" as totem <<T63>> #FEF3C7 {
+  * id : bigint <<PK>>
+  --
+  * nome : varchar <<UK>>
+  * ambiente_id : bigint <<FK>>
+  * ativo : boolean
+  codigo_pareamento : varchar <<UK>>
+  codigo_expira_em : timestamp
+  token_hash : varchar
+  ultima_conexao_em : timestamp
+}
+
+entity "**agendamento**" as agendamento <<T10 T11 T12>> #FEF3C7 {
+  * id : bigint <<PK>>
+  --
+  * codigo : varchar <<UK>>
+  * oficina_id : bigint <<FK>>
+  * turma_id : bigint <<FK>>
+  * ambiente_id : bigint <<FK>>
+  totem_id : bigint <<FK>>
+  * data : date
+  * hora_inicio : time
+  * hora_fim : time
+  * status : enum
+  <color:#64748B><size:11>     AGENDADO, LIBERADO,
+  <color:#64748B><size:11>     ENCERRADO, CANCELADO
+  codigo_consumo : varchar <<UK>>
+  * criado_por_id : bigint <<FK>>
+  * criado_em : timestamp
+  alterado_por_id : bigint <<FK>>
+  alterado_em : timestamp
+  liberado_por_id : bigint <<FK>>
+  liberado_em : timestamp
+  encerrado_por_id : bigint <<FK>>
+  encerrado_em : timestamp
+  cancelado_por_id : bigint <<FK>>
+  cancelado_em : timestamp
+}
+
+entity "ambiente" as ambiente #FFFFFF;line.dashed {
+  * id : bigint <<PK>>
+}
+entity "item" as item #FFFFFF;line.dashed {
+  * id : bigint <<PK>>
+}
+note bottom of agendamento
+  Ambiente igual ao da oficina e do totem.
+  Só um LIBERADO por ambiente.
+  Sem horários sobrepostos no ambiente.
+  hora_fim depois de hora_inicio.
+  Turma inativa não pode ser agendada.
+end note
+
+ambiente ||--o{ oficina
+oficina ||--o{ oficina_material
+item ||--o{ oficina_material
+ambiente ||--o{ totem
+oficina ||--o{ agendamento
+turma ||--o{ agendamento
+ambiente ||--o{ agendamento
+totem |o--o{ agendamento
+
+legend bottom left
+  * = obrigatório · PK = chave primária · FK = chave estrangeira · UK = único
+  <<T21>> = telas do Penpot de onde a tabela saiu
+  As FKs para usuario aparecem só como coluna (sem linha), para o desenho ficar legível
+  Notas = regras. (código) = garantida pelo Java; as outras, por banco-de-dados.sql
+endlegend
+@enduml

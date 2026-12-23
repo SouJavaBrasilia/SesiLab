@@ -1,0 +1,128 @@
+@startuml
+!theme plain
+skinparam shadowing false
+skinparam defaultFontName Inter
+skinparam classAttributeIconSize 0
+hide circle
+hide methods
+skinparam nodesep 40
+skinparam ranksep 60
+title SesiLab · Acesso, auditoria e importação
+
+entity "**usuario**" as usuario <<00 T60>> #F1F5F9 {
+  * id : bigint <<PK>>
+  --
+  * nome : varchar
+  * login : varchar <<UK>>
+  senha_hash : varchar
+  * perfil : enum
+  <color:#64748B><size:11>     ADMINISTRADOR, CONTROLADOR
+  * ativo : boolean
+}
+
+entity "**link_acesso**" as link_acesso <<00 T60>> #F1F5F9 {
+  * id : bigint <<PK>>
+  --
+  * usuario_id : bigint <<FK>>
+  token_hash : varchar <<UK>>
+  solicitado_em : timestamp
+  gerado_por_id : bigint <<FK>>
+  gerado_em : timestamp
+  expira_em : timestamp
+  usado_em : timestamp
+  invalidado_em : timestamp
+}
+
+entity "**evento_auditoria**" as evento_auditoria <<T54>> #F1F5F9 {
+  * id : bigint <<PK>>
+  --
+  * ocorrido_em : timestamp
+  usuario_id : bigint <<FK>>
+  * acao : varchar
+  * entidade : varchar
+  * entidade_id : bigint
+  contexto : text
+  * origem : varchar
+  ambiente_id : bigint <<FK>>
+  totem_id : bigint <<FK>>
+}
+
+entity "**importacao**" as importacao <<T62 T20>> #F1F5F9 {
+  * id : bigint <<PK>>
+  --
+  * codigo : varchar <<UK>>
+  * tipo : enum
+  <color:#64748B><size:11>     CARGA_INICIAL, CSV
+  conteudo : enum
+  <color:#64748B><size:11>     ITENS, TRANSFERENCIAS, AMBOS
+  * status : enum
+  <color:#64748B><size:11>     EM_VALIDACAO, EM_ANDAMENTO, CONCLUIDA
+  * chave_idempotente : varchar <<UK>>
+  * enviado_por_id : bigint <<FK>>
+  * criada_em : timestamp
+  fechada_em : timestamp
+}
+
+entity "**importacao_arquivo**" as importacao_arquivo <<T62 T20>> #F1F5F9 {
+  * id : bigint <<PK>>
+  --
+  * importacao_id : bigint <<FK>>
+  * nome : varchar
+  * tamanho_bytes : bigint
+  * status : enum
+  <color:#64748B><size:11>     PRONTO, ERRO
+  mensagem_erro : varchar
+}
+
+entity "**importacao_linha**" as importacao_linha <<T62 T20>> #F1F5F9 {
+  * id : bigint <<PK>>
+  --
+  * arquivo_id : bigint <<FK>>
+  * numero : integer
+  * dados_originais : json
+  * acao : enum
+  <color:#64748B><size:11>     ITEM, ENTRADA, TRANSFERENCIA
+  * status : enum
+  <color:#64748B><size:11>     PRONTA, PENDENTE, IGNORADA, IMPORTADA
+  problema : varchar
+  correcao : json
+  motivo_exclusao : varchar
+  item_id : bigint <<FK>>
+  movimentacao_id : bigint <<FK>>
+  tratada_por_id : bigint <<FK>>
+  tratada_em : timestamp
+}
+
+entity "ambiente" as ambiente #FFFFFF;line.dashed {
+  * id : bigint <<PK>>
+}
+entity "item" as item #FFFFFF;line.dashed {
+  * id : bigint <<PK>>
+}
+entity "movimentacao" as movimentacao #FFFFFF;line.dashed {
+  * id : bigint <<PK>>
+}
+entity "totem" as totem #FFFFFF;line.dashed {
+  * id : bigint <<PK>>
+}
+note bottom of evento_auditoria
+  Responsável: usuario ou totem.
+end note
+
+usuario |o--o{ link_acesso : 2 colunas
+usuario |o--o{ evento_auditoria
+ambiente |o--o{ evento_auditoria
+totem |o--o{ evento_auditoria
+usuario ||--o{ importacao
+importacao ||--o{ importacao_arquivo
+importacao_arquivo ||--o{ importacao_linha
+item |o--o{ importacao_linha
+movimentacao |o--o{ importacao_linha
+usuario |o--o{ importacao_linha
+
+legend bottom left
+  * = obrigatório · PK = chave primária · FK = chave estrangeira · UK = único
+  <<T21>> = telas do Penpot de onde a tabela saiu
+  Notas = regras. (código) = garantida pelo Java; as outras, por banco-de-dados.sql
+endlegend
+@enduml
