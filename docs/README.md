@@ -6,6 +6,9 @@ O projeto é uma experiência colaborativa de desenvolvimento, voltada principal
 
 ## Conteúdos
 
+- **[Decisões em vigor](DECISOES.md) — leia primeiro.** O que vale quando os documentos discordam e o que ainda está em aberto.
+- [Histórias de usuário](HISTORIA-DE-USUARIO.md) — de 28/10/2026, com notas onde uma issue mudou a regra.
+- [Revisão de 23/12/2026](2026-12-23-review-bruno/) — banco de dados, diagramas e relatórios da revisão do protótipo.
 - [Arquitetura](ARQUITETURA.md) — organização técnica e princípios de modularidade.
 - [Design e componentes](DESIGN-SYSTEM.md) — prototipação, consistência visual e evolução da interface.
 - [Registro da reunião de 13/10/2026](REUNIAO-2026-10-13.md) — decisões e próximos passos comunicados ao time.

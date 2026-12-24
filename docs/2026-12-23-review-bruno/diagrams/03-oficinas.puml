@@ -15,7 +15,7 @@ entity "**turma**" as turma <<T40 T11>> #FEF3C7 {
   * nome : varchar
   instituicao : varchar
   responsavel : varchar
-  email_contato : varchar
+  contato : varchar
   * ativa : boolean
 }
 
@@ -80,7 +80,9 @@ entity "item" as item #FFFFFF;line.dashed {
   * id : bigint <<PK>>
 }
 note bottom of agendamento
-  Ambiente igual ao da oficina e do totem.
+  Ambiente igual ao do totem.
+  Vem da oficina; se pode mudar,
+  a confirmar (HU21).
   Só um LIBERADO por ambiente.
   Sem horários sobrepostos no ambiente.
   hora_fim depois de hora_inicio.

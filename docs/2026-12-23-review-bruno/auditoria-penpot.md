@@ -1,38 +1,20 @@
 # SesiLab · Auditoria do protótipo Penpot
 
-## Situação depois das correções (23/12/2026)
+> **Leia antes:** as regras em vigor estão em [DECISOES.md](../DECISOES.md). Esta auditoria comparou as telas principalmente com as histórias de 28/10 e tratou como "decisão pendente" pedidos que as issues já tinham respondido.
 
-As correções foram aplicadas no arquivo **web** do Penpot e no modelo do banco. O arquivo agora tem 275 telas, 58 janelas e 129 flows com nome próprio. As tabelas mais abaixo descrevem o estado **antes** das correções.
+## Situação em 23/12/2026
 
-Conferido no arquivo final:
+As correções desta auditoria foram aplicadas no arquivo **web** do Penpot. Depois, uma revisão contra todas as issues encontrou regras que a própria auditoria tinha desfeito, e elas foram corrigidas:
 
-- nenhuma tela fora dos flows, nenhum link quebrado e nenhuma tela sobreposta no canvas;
-- nenhuma tela do Controlador leva a uma tela do Administrador;
-- nenhum texto menor que 11 px e nenhuma área de toque menor que 43 px;
-- 0 erros no validador do Penpot.
+| ID | O que a auditoria adotou | O que vale | Fonte |
+|---|---|---|---|
+| C12, L14 | Manter e ampliar Caixas de oficina | Caixa é um tipo de local; sem tela própria | #17 |
+| C02 | Só o Administrador trata as pendências | O Controlador corrige; o Administrador envia e confirma | #1 §8 |
+| C11 | Categoria e ícone do local obrigatórios | Em aberto; sem obrigação por enquanto | #15 |
+| L01 | Nº de patrimônio obrigatório | Opcional | HU12 |
+| B08 | Remover a etiqueta do item | A etiqueta fica | #22 |
 
-Para voltar atrás, use a versão "2026-12-23 · Antes das correções da auditoria" no histórico do Penpot.
-
-### Decisões que o produto precisa confirmar
-
-As telas e o banco já seguem a coluna "Adotado". Se a resposta for outra, os dois mudam.
-
-| ID | Pergunta | Adotado |
-|---|---|---|
-| C05 | Um agendamento tem uma ou várias turmas? | Uma turma |
-| C04 | O estoque mínimo vale por item, ambiente ou local? | Por item, comparado com o saldo total |
-| C06 | As sobras voltam ao estoque? | Não voltam |
-| C13 | Existe um terceiro perfil, Usuário? | Não; só Administrador e Controlador |
-| C12 | A tela Caixas de oficina continua (#17)? | Continua |
-| C02 | Quem trata as pendências da importação? | O Administrador |
-| C11 | Categoria e ícone do local são obrigatórios? | Sim |
-| L13 | O calendário da semana existe no mobile? | Não; o mobile tem Dia e Lista |
-| L17 | Fornecedor tem campo próprio na entrada? | Não; fica em Observação |
-| novo | Como a conferência trata uma peça de patrimônio que não foi encontrada? | Sem regra; a tela só conta quantidades |
-
-### Não foi feito
-
-Da L16: kits e reserva, retorno de sobras, participantes por oficina e importação de agendamentos. Dependem de prioridade do produto. "Desativar local" e "Acesso livre ou restrito" foram criados.
+As tabelas abaixo descrevem o estado **antes** das correções. Onde a "Correção sugerida" discordar de DECISOES.md, vale DECISOES.md.
 
 ## Auditoria original
 

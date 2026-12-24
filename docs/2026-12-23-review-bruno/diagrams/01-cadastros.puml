@@ -47,8 +47,8 @@ entity "**local**" as local <<T22 T23>> #EFF6FF {
   * codigo : varchar <<UK>>
   * ambiente_id : bigint <<FK>>
   * tipo_local_id : bigint <<FK>>
-  * categoria_local_id : bigint <<FK>>
-  * icone_id : bigint <<FK>>
+  categoria_local_id : bigint <<FK>>
+  icone_id : bigint <<FK>>
   * acesso : enum
   <color:#64748B><size:11>     LIVRE, RESTRITO
   resumo_conteudo : varchar
@@ -68,18 +68,18 @@ entity "**unidade**" as unidade <<T61>> #EFF6FF {
   * id : bigint <<PK>>
   --
   * nome : varchar <<UK>>
-  * sigla : varchar
+  sigla : varchar
   * permite_fracao : boolean
   * ativo : boolean
 }
 
-entity "**item**" as item <<T20 T21 Caixas>> #EFF6FF {
+entity "**item**" as item <<T20 T21>> #EFF6FF {
   * id : bigint <<PK>>
   --
   * codigo : varchar <<UK>>
   * nome : varchar
   * tipo : enum
-  <color:#64748B><size:11>     CONSUMIVEL, PATRIMONIO, CAIXA_OFICINA
+  <color:#64748B><size:11>     CONSUMIVEL, PATRIMONIO
   * unidade_id : bigint <<FK>>
   categoria_item_id : bigint <<FK>>
   local_sugerido_id : bigint <<FK>>
@@ -87,6 +87,7 @@ entity "**item**" as item <<T20 T21 Caixas>> #EFF6FF {
   * perecivel : boolean
   estoque_minimo : decimal
   foto : varchar
+  etiqueta : varchar
   cod_protheus : varchar
   referencia : varchar
   * ativo : boolean
@@ -98,13 +99,16 @@ note bottom of ambiente
   auxiliares, oficina e totem.
 end note
 note bottom of local
+  Caixa é um tipo de local (#17).
   Só pode ser desativado sem itens (código).
+  Categoria e ícone: obrigatoriedade
+  a confirmar (#15).
 end note
 
 ambiente ||--o{ local
 tipo_local ||--o{ local
-categoria_local ||--o{ local
-icone ||--o{ local
+categoria_local |o--o{ local
+icone |o--o{ local
 unidade ||--o{ item
 categoria_item |o--o{ item
 local |o--o{ item

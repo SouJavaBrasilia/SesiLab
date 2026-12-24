@@ -1,8 +1,8 @@
 # SesiLab · Campos das telas → banco de dados
 
-23/12/2026 · lido do arquivo **web** do Penpot: 275 telas e 58 janelas; contando uma vez as versões desktop, mobile e tablet, são 209.
+23/12/2026 · lido do arquivo **web** do Penpot: 269 telas e 57 janelas; contando uma vez as versões desktop, mobile e tablet, são 206.
 
-O modelo tem 26 tabelas e 197 colunas. Os diagramas estão no servidor UML, projeto "SesiLab · Banco de dados"; o `.puml` de cada um está em [diagrams/](diagrams/). As tabelas e as regras em PostgreSQL estão em [banco-de-dados.sql](banco-de-dados.sql).
+O modelo tem 26 tabelas e 198 colunas. Os diagramas estão no servidor UML, projeto "SesiLab · Banco de dados"; o `.puml` de cada um está em [diagrams/](diagrams/). As tabelas e as regras em PostgreSQL estão em [banco-de-dados.sql](banco-de-dados.sql).
 
 ## 1. Campo por campo
 
@@ -12,29 +12,17 @@ O modelo tem 26 tabelas e 197 colunas. Os diagramas estão no servidor UML, proj
 | 00 | 00 · Login | Senha | campo | `usuario.senha_hash` |
 | 00 | 00 · Recuperar acesso · Nova senha | Nova senha * | campo | `usuario.senha_hash` |
 | 00 | 00 · Recuperar acesso · Nova senha | Confirmar nova senha * | campo | `usuario.senha_hash` |
-| Caixas de oficina | Caixas de oficina · Detalhe | Local | coluna de tabela | `local.codigo` |
-| Caixas de oficina | Caixas de oficina · Detalhe | Ambiente | coluna de tabela | `ambiente.nome` |
-| Caixas de oficina | Caixas de oficina · Detalhe | Quantidade | coluna de tabela | `saldo.quantidade` |
-| Caixas de oficina | Caixas de oficina · Detalhe | Ações | coluna de tabela | *só da tela, não gravado* |
-| Caixas de oficina | Caixas de oficina · Lista | Caixa | coluna de tabela | `item.nome` |
-| Caixas de oficina | Caixas de oficina · Lista | Ambiente · tipo | coluna de tabela | `ambiente.nome` |
-| Caixas de oficina | Caixas de oficina · Nova caixa | Nome da caixa * | campo | `item.nome` |
-| Caixas de oficina | Caixas de oficina · Nova caixa | Unidade * | campo | `item.unidade_id` |
-| Caixas de oficina | Caixas de oficina · Nova caixa | Descrição (opcional) | campo | `item.descricao` |
-| Caixas de oficina | Caixas de oficina · Transferir | Origem (somente leitura) | campo | `movimentacao.local_origem_id` |
-| Caixas de oficina | Caixas de oficina · Transferir | Local de destino * | campo | `movimentacao.local_destino_id` |
-| Caixas de oficina | Caixas de oficina · Transferir | Quantidade de caixas * | campo | `movimentacao.quantidade` |
-| T23 | Cadastro de locais | Local | coluna de tabela | `local.codigo` |
-| T23 | Cadastro de locais | Tipo | coluna de tabela | `local.tipo_local_id` |
-| T23 | Cadastro de locais | Categoria · ícone | coluna de tabela | `local.categoria_local_id`, `local.icone_id` |
-| T23 | Cadastro de locais | Resumo | coluna de tabela | `local.resumo_conteudo` |
-| T23 | Cadastro de locais | Ações | coluna de tabela | *só da tela, não gravado* |
+| T23 | Cadastro de locais · Caixas | Local | coluna de tabela | `local.codigo` |
+| T23 | Cadastro de locais · Caixas | Tipo | coluna de tabela | `local.tipo_local_id` |
+| T23 | Cadastro de locais · Caixas | Categoria · ícone | coluna de tabela | `local.categoria_local_id`, `local.icone_id` |
+| T23 | Cadastro de locais · Caixas | Resumo | coluna de tabela | `local.resumo_conteudo` |
+| T23 | Cadastro de locais · Caixas | Ações | coluna de tabela | *só da tela, não gravado* |
 | T23 | Editar local | Código * | campo | `local.codigo` |
 | T23 | Editar local | Ambiente * | campo | `local.ambiente_id` |
 | T23 | Editar local | Tipo de local * | campo | `local.tipo_local_id` |
 | T23 | Editar local | Acesso * | campo | `local.acesso` |
-| T23 | Editar local | Categoria * | campo | `local.categoria_local_id` |
-| T23 | Editar local | Ícone * | campo | `local.icone_id` |
+| T23 | Editar local | Categoria | campo | `local.categoria_local_id` |
+| T23 | Editar local | Ícone | campo | `local.icone_id` |
 | T23 | Editar local | Resumo do conteúdo (opcional) | campo | `local.resumo_conteudo` |
 | T23 | Editar local | Observações (opcional) | campo | `local.observacoes` |
 | T23 | Editar local | Link de conteúdo (opcional) | campo | `local.link_conteudo` |
@@ -50,7 +38,8 @@ O modelo tem 26 tabelas e 197 colunas. Os diagramas estão no servidor UML, proj
 | T21 | Novo item · Campos obrigatórios | Situação * | campo | `item.ativo` |
 | T21 | Novo item · Campos obrigatórios | Cód. Protheus (opcional) | campo | `item.cod_protheus` |
 | T21 | Novo item · Campos obrigatórios | Referência (opcional) | campo | `item.referencia` |
-| T21 | Novo item · Patrimônio | Nº de patrimônio | campo | *só da tela, não gravado* |
+| T21 | Novo item · Campos obrigatórios | Etiqueta (opcional) | campo | `item.etiqueta` |
+| T21 | Novo item · Patrimônio | Nº de patrimônio (opcional) | campo | *só da tela, não gravado* |
 | T40 | 01 · Lista de turmas | Turma | coluna de tabela | `turma.nome` |
 | T40 | 01 · Lista de turmas | Instituição | coluna de tabela | `turma.instituicao` |
 | T40 | 01 · Lista de turmas | Responsável | coluna de tabela | `turma.responsavel` |
@@ -59,7 +48,7 @@ O modelo tem 26 tabelas e 197 colunas. Os diagramas estão no servidor UML, proj
 | T40 | 02 · Cadastro de turma | Nome da turma * | campo | `turma.nome` |
 | T40 | 02 · Cadastro de turma | Instituição (opcional) | campo | `turma.instituicao` |
 | T40 | 02 · Cadastro de turma | Responsável (opcional) | campo | `turma.responsavel` |
-| T40 | 02 · Cadastro de turma | E-mail de contato (opcional) | campo | `turma.email_contato` |
+| T40 | 02 · Cadastro de turma | E-mail de contato (opcional) | campo | `turma.contato` |
 | T41 | A0 · Selecionar ambiente | Nome da oficina * | campo | `oficina.nome` |
 | T41 | A0 · Selecionar ambiente | Ambiente * | campo | `oficina.ambiente_id` |
 | T41 | A0 · Selecionar ambiente | Descrição (opcional) | campo | `oficina.descricao` |
@@ -77,20 +66,18 @@ O modelo tem 26 tabelas e 197 colunas. Os diagramas estão no servidor UML, proj
 | T61 | Janela · Ambientes · Editar | Nome * | campo | `ambiente.nome` |
 | T61 | Janela · Ambientes · Editar | Tipo * | campo | `ambiente.tipo` |
 | T61 | Janela · Ambientes · Editar | Prefixo (opcional) | campo | `ambiente.prefixo` |
-| Caixas de oficina | Janela · Baixa de caixas | Local * | campo | `movimentacao.local_origem_id` |
-| Caixas de oficina | Janela · Baixa de caixas | Motivo * | campo | `movimentacao.motivo` |
 | T61 | Janela · Categorias de item · Editar | Nome * | campo | `categoria_item.nome` |
 | T61 | Janela · Categorias de local · Editar | Nome * | campo | `categoria_local.nome` |
 | T34 | Janela · Estornar movimentação | Motivo * | campo | `movimentacao.motivo_estorno` |
 | T11 | Janela · Nova turma | Nome da turma * | campo | `turma.nome` |
 | T11 | Janela · Nova turma | Instituição (opcional) | campo | `turma.instituicao` |
 | T11 | Janela · Nova turma | Responsável (opcional) | campo | `turma.responsavel` |
-| T11 | Janela · Nova turma | E-mail de contato (opcional) | campo | `turma.email_contato` |
+| T11 | Janela · Nova turma | E-mail de contato (opcional) | campo | `turma.contato` |
 | T61 | Janela · Tipos de local · Editar | Nome * | campo | `tipo_local.nome` |
 | T63 | Janela · Totens · Editar | Nome do totem * | campo | `totem.nome` |
 | T63 | Janela · Totens · Editar | Ambiente * | campo | `totem.ambiente_id` |
 | T61 | Janela · Unidades · Editar | Nome * | campo | `unidade.nome` |
-| T61 | Janela · Unidades · Editar | Sigla * | campo | `unidade.sigla` |
+| T61 | Janela · Unidades · Editar | Sigla (opcional) | campo | `unidade.sigla` |
 | T61 | Janela · Unidades · Editar | Permite fração * | campo | `unidade.permite_fracao` |
 | T61 | Janela · Ícones · Editar | Nome * | campo | `icone.nome` |
 | T61 | Janela · Ícones · Editar | Arquivo SVG * | campo | `icone.arquivo_svg` |
@@ -163,25 +150,23 @@ O modelo tem 26 tabelas e 197 colunas. Os diagramas estão no servidor UML, proj
 | T20 | Importar CSV · Conferência | De → para | coluna de tabela | `importacao_linha.dados_originais` |
 | T20 | Importar CSV · Conferência | Resultado | coluna de tabela | `importacao_linha.status` |
 | T20 | Importar CSV · Conferência | Detalhe | coluna de tabela | `importacao_linha.problema` |
-| T22 | Conteúdo do local | Item | coluna de tabela | `saldo.item_id` |
-| T22 | Conteúdo do local | Tipo | coluna de tabela | `item.tipo` |
-| T22 | Conteúdo do local | Categoria | coluna de tabela | `item.categoria_item_id` |
-| T22 | Conteúdo do local | Quantidade | coluna de tabela | `saldo.quantidade` |
+| T22 | Conteúdo do local · Caixa | Item | coluna de tabela | `saldo.item_id` |
+| T22 | Conteúdo do local · Caixa | Tipo | coluna de tabela | `item.tipo` |
+| T22 | Conteúdo do local · Caixa | Categoria | coluna de tabela | `item.categoria_item_id` |
+| T22 | Conteúdo do local · Caixa | Quantidade | coluna de tabela | `saldo.quantidade` |
+| T22 | Conteúdo do local · Caixa | Ações | coluna de tabela | *só da tela, não gravado* |
 | T22 | Conteúdo do local | Próxima validade · lotes | coluna de tabela | `lote.validade` |
 | T22 | Conteúdo do local | Situação do item | coluna de tabela | *calculado, não gravado* |
-| T22 | Conteúdo do local | Ações | coluna de tabela | *só da tela, não gravado* |
 | T22 | Etiqueta do local | Quantidade de etiquetas | campo | *só da tela, não gravado* |
-| T30 | Entrada de caixa de oficina | Caixa * | campo | `movimentacao.item_id` |
-| T30 | Entrada de caixa de oficina | Local * | campo | `movimentacao.local_destino_id` |
-| T30 | Entrada de caixa de oficina | Quantidade de caixas * | campo | `movimentacao.quantidade` |
-| T30 | Entrada de caixa de oficina | Observação (opcional) | campo | `movimentacao.observacao` |
+| T30 | Entrada de material | Local * | campo | `movimentacao.local_destino_id` |
 | T30 | Entrada de material | Quantidade * | campo | `movimentacao.quantidade` |
 | T30 | Entrada de material | Validade (opcional) | campo | `lote.validade` |
 | T30 | Entrada de material | Observação | campo | `movimentacao.observacao` |
 | T30 | Entrada de material | Nome do item * | campo | `movimentacao.item_id` |
-| T30 | Entrada de patrimônio | Quantidade de peças * | campo | *calculado, não gravado* |
-| T30 | Entrada de patrimônio | Nº de patrimônio · peça 1 * | campo | `bem_patrimonial.numero_patrimonio` |
-| T30 | Entrada de patrimônio | Nº de patrimônio · peça 2 * | campo | `bem_patrimonial.numero_patrimonio` |
+| T30 | Entrada de material · Patrimônio | Quantidade de peças * | campo | *calculado, não gravado* |
+| T30 | Entrada de material · Patrimônio | Observação (opcional) | campo | `movimentacao.observacao` |
+| T30 | Entrada de material · Patrimônio | Nº de patrimônio · peça 1 (opcional) | campo | `bem_patrimonial.numero_patrimonio` |
+| T30 | Entrada de material · Patrimônio | Nº de patrimônio · peça 2 (opcional) | campo | `bem_patrimonial.numero_patrimonio` |
 | T30 | Entrada · Sucesso | Local | coluna de tabela | `saldo.local_id` |
 | T30 | Entrada · Sucesso | Ambiente | coluna de tabela | `local.ambiente_id` |
 | T30 | Entrada · Sucesso | Quantidade | coluna de tabela | `saldo.quantidade` |
@@ -189,14 +174,14 @@ O modelo tem 26 tabelas e 197 colunas. Os diagramas estão no servidor UML, proj
 | T30 | Entrada · Sucesso | Data | coluna de tabela | `movimentacao.registrada_em` |
 | T30 | Entrada · Sucesso | Movimentação | coluna de tabela | `movimentacao.tipo` |
 | T30 | Entrada · Sucesso | Usuário | coluna de tabela | `movimentacao.usuario_id` |
-| T31 | Transferência de patrimônio | Item * | campo | `movimentacao.item_id` |
-| T31 | Transferência de patrimônio | Nº de patrimônio * | campo | `movimentacao.bem_patrimonial_id` |
-| T31 | Transferência de patrimônio | Local de origem | campo | `movimentacao.local_origem_id` |
-| T31 | Transferência de patrimônio | Local de destino * | campo | `movimentacao.local_destino_id` |
-| T31 | Transferência de patrimônio | Observação (opcional) | campo | `movimentacao.observacao` |
+| T31 | Transferência entre locais · Formulário + resumo | Item * | campo | `movimentacao.item_id` |
 | T31 | Transferência entre locais · Formulário + resumo | Lote | campo | `movimentacao.lote_id` |
 | T31 | Transferência entre locais · Formulário + resumo | Local de origem * | campo | `movimentacao.local_origem_id` |
+| T31 | Transferência entre locais · Formulário + resumo | Local de destino * | campo | `movimentacao.local_destino_id` |
 | T31 | Transferência entre locais · Formulário + resumo | Quantidade * | campo | `movimentacao.quantidade` |
+| T31 | Transferência entre locais · Formulário + resumo | Observação (opcional) | campo | `movimentacao.observacao` |
+| T31 | Transferência entre locais · Patrimônio | Peça * | campo | `movimentacao.bem_patrimonial_id` |
+| T31 | Transferência entre locais · Patrimônio | Local de origem | campo | `movimentacao.local_origem_id` |
 | T32 | Ajuste e baixa · Ajuste de contagem | Item * | campo | `movimentacao.item_id` |
 | T32 | Ajuste e baixa · Ajuste de contagem | Local * | campo | `movimentacao.local_origem_id`, `movimentacao.local_destino_id` |
 | T32 | Ajuste e baixa · Ajuste de contagem | Lote * | campo | `movimentacao.lote_id` |
@@ -204,7 +189,7 @@ O modelo tem 26 tabelas e 197 colunas. Os diagramas estão no servidor UML, proj
 | T32 | Ajuste e baixa · Ajuste de contagem | Motivo * | campo | `movimentacao.motivo` |
 | T32 | Ajuste e baixa · Ajuste de contagem | Observação (opcional) | campo | `movimentacao.observacao` |
 | T32 | Ajuste e baixa · Baixa com motivo | Quantidade * | campo | `movimentacao.quantidade` |
-| T32 | Ajuste e baixa · Baixa patrimonial | Nº de patrimônio * | campo | `movimentacao.bem_patrimonial_id` |
+| T32 | Ajuste e baixa · Baixa patrimonial | Peça * | campo | `movimentacao.bem_patrimonial_id` |
 | T34 | Detalhe da movimentação | Data e hora | coluna de tabela | `movimentacao.registrada_em` |
 | T34 | Detalhe da movimentação | Tipo | coluna de tabela | `movimentacao.tipo` |
 | T34 | Detalhe da movimentação | Item | coluna de tabela | `movimentacao.item_id` |
@@ -272,6 +257,7 @@ O modelo tem 26 tabelas e 197 colunas. Os diagramas estão no servidor UML, proj
 | T61 | Configuração de campos do item | Descrição / especificação | campo | `item.descricao` |
 | T61 | Configuração de campos do item | Foto | campo | `item.foto` |
 | T61 | Configuração de campos do item | Cód. Protheus / Referência | campo | `item.cod_protheus`, `item.referencia` |
+| T61 | Configuração de campos do item | Etiqueta | campo | `item.etiqueta` |
 | T61 | Configuração de campos do item | Nome do item * | campo | `item.nome` |
 | T61 | Configuração de campos do item | Categoria * | campo | `item.categoria_item_id` |
 | T61 | Configuração de campos do item | Unidade * | campo | `item.unidade_id` |
@@ -280,11 +266,11 @@ O modelo tem 26 tabelas e 197 colunas. Os diagramas estão no servidor UML, proj
 | T62 | Importação · 2 Validação | Prontas | coluna de tabela | *calculado, não gravado* |
 | T62 | Importação · 2 Validação | Pendências | coluna de tabela | *calculado, não gravado* |
 | T62 | Importação · 2 Validação | Próxima ação | coluna de tabela | *só da tela, não gravado* |
-| T62 | Importação · 3 Ignorar linha | Motivo da exclusão * | campo | `importacao_linha.motivo_exclusao` |
-| T62 | Importação · 3 Pendências | Origem · item · local | coluna de tabela | `importacao_linha.arquivo_id`, `importacao_linha.numero`, `importacao_linha.dados_originais` |
-| T62 | Importação · 3 Pendências | Problema | coluna de tabela | `importacao_linha.problema` |
-| T62 | Importação · 3 Pendências | Correção / decisão | coluna de tabela | `importacao_linha.correcao` |
-| T62 | Importação · 3 Pendências | Ações | coluna de tabela | *só da tela, não gravado* |
+| T62 | Importação · 3 Ignorar linha · Controlador | Motivo da exclusão * | campo | `importacao_linha.motivo_exclusao` |
+| T62 | Importação · 3 Pendências · Controlador | Origem · item · local | coluna de tabela | `importacao_linha.arquivo_id`, `importacao_linha.numero`, `importacao_linha.dados_originais` |
+| T62 | Importação · 3 Pendências · Controlador | Problema | coluna de tabela | `importacao_linha.problema` |
+| T62 | Importação · 3 Pendências · Controlador | Correção / decisão | coluna de tabela | `importacao_linha.correcao` |
+| T62 | Importação · 3 Pendências · Controlador | Ações | coluna de tabela | *só da tela, não gravado* |
 | T63 | Totens · Lista | Nome | coluna de tabela | `totem.nome` |
 | T63 | Totens · Lista | Ambiente | coluna de tabela | `totem.ambiente_id` |
 | T63 | Totens · Lista | Conexão | coluna de tabela | `totem.ultima_conexao_em` |

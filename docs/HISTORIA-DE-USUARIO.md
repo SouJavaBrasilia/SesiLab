@@ -1,5 +1,7 @@
 # Histórias de usuário
 
+> **Leia antes:** estas histórias são de 28/10/2026. As issues e a reunião de 10/12 são mais novas e mudaram parte das regras. O que está valendo fica em [DECISOES.md](DECISOES.md). Os trechos já atualizados têm uma nota com o número da issue.
+
 ## HU01 — Login
 
 ### DESCRIÇÃO
@@ -170,9 +172,13 @@ O Administrador faz tudo o que o Controlador faz e mais a administração do sis
 - totens (HU16).
 - [ ] Administrador e Controlador acessam:
 - locais (HU09) e mapa (HU10);
-- item consumível (HU11), patrimônio (HU12) e caixas de oficina (HU13);
+- catálogo de itens, com consumível (HU11) e patrimônio (HU12);
 - turmas (HU14) e oficinas (HU15);
-- entrada, transferência, ajuste/baixa e histórico (HU17 a HU20).
+- entrada, transferência, ajuste/baixa e histórico (HU17 a HU20);
+- pendências da importação das planilhas (T62): o Controlador corrige; só o Administrador envia e confirma o lote.
+
+> **Atualizado (#1 §8, #17, #18):** caixa passou a ser um tipo de local, sem função própria. Patrimônio é um tipo de item do catálogo.
+
 - [ ] Uma função fora do perfil não aparece no menu.
 - [ ] O acesso direto a uma função fora do perfil, por endereço, é negado.
 - [ ] A responsividade deve estar contemplada.
@@ -251,7 +257,7 @@ O ambiente é o primeiro nível da hierarquia Ambiente → Tipo de local → Loc
 ### DESCRIÇÃO
 
 - **Como:** Administrador
-- **Desejo:** cadastrar os tipos de local (Armário, Gaveta, Armário Suspenso, Carrinho, Prateleira, Posição, Depósito)
+- **Desejo:** cadastrar os tipos de local (Armário, Gaveta, Armário Suspenso, Carrinho, Prateleira, Posição, Depósito, Caixa)
 - **Para que:** cada local seja classificado de forma padronizada
 
 ### DEFINIÇÃO DE NEGÓCIO
@@ -275,7 +281,10 @@ O tipo é o segundo nível da hierarquia. Hoje o tipo só aparece no título das
 ### CRITÉRIOS DE NEGÓCIO
 
 - [ ] Campo: nome (obrigatório e único).
-- [ ] Carga inicial: Armário, Gaveta, Armário Suspenso, Carrinho, Prateleira, Posição e Depósito.
+- [ ] Carga inicial: Armário, Gaveta, Armário Suspenso, Carrinho, Prateleira, Posição, Depósito e Caixa.
+
+> **Atualizado (#17):** Caixa é um tipo de local.
+
 - [ ] A responsividade deve estar contemplada.
 - [ ] A acessibilidade deve estar contemplada.
 
@@ -433,12 +442,14 @@ Hoje a unidade é texto livre. A quantidade é decimal para permitir frações, 
 ### DESCRIÇÃO
 
 - **Como:** Controlador de estoque ou Administrador
-- **Desejo:** cadastrar cada local de armazenamento (armário, gaveta, carrinho, prateleira, posição, depósito) com código, ambiente, tipo, categoria e ícone
+- **Desejo:** cadastrar cada local de armazenamento (armário, gaveta, carrinho, prateleira, posição, depósito, caixa) com código, ambiente, tipo, categoria e ícone
 - **Para que:** todo material tenha um endereço físico conhecido e a etiqueta do local seja padronizada
 
 ### DEFINIÇÃO DE NEGÓCIO
 
 O local é o último nível da hierarquia Ambiente → Tipo de local → Local. Ele substitui a aba Etiquetas e o nome das abas (M01, BG05, E12…). Pela seção 2, são 115 locais: Maker 58, Biomaker 25, Educativo 14, Estoque Educativo 16 e Depósitos 2.
+
+> **Atualizado (#17):** as caixas de oficina também são locais, do tipo Caixa. Elas se somam aos 115 e guardam itens como qualquer local.
 
 ### REFERÊNCIA
 
@@ -564,7 +575,9 @@ O mapa substitui a navegação pelas abas (M01, B05…) dos arquivos Excel. Abri
 
 ### DEFINIÇÃO DE NEGÓCIO
 
-Consumível é o material que sai e não volta (P9). O cadastro de consumíveis é separado do cadastro de patrimônio (resposta 2 do produto). Hoje o mesmo material aparece em várias abas como linhas independentes (ex.: "Barbante" em 3 locais do Maker). No sistema, o item é cadastrado uma vez e tem saldo em cada local.
+> **Atualizado (#18, #22):** há um cadastro só, "Novo item", com o campo Tipo do item (Consumível ou Patrimônio).
+
+Consumível é o material que sai e não volta (P9). Hoje o mesmo material aparece em várias abas como linhas independentes (ex.: "Barbante" em 3 locais do Maker). No sistema, o item é cadastrado uma vez e tem saldo em cada local.
 
 ### REFERÊNCIA
 
@@ -586,11 +599,20 @@ Consumível é o material que sai e não volta (P9). O cadastro de consumíveis 
 
 Campos:
 - nome (obrigatório);
+- tipo do item (obrigatório; Consumível ou Patrimônio);
+- validade (item não perecível fica como "Indefinida");
 - unidade (obrigatória, lista da HU08);
+- categoria do item (opcional);
 - descrição (opcional — especificação, marca, conteúdo da embalagem, dimensões);
 - foto (opcional);
+- local;
+- etiqueta;
+- data do último inventário (só leitura; vem da conferência);
 - situação (ativo/inativo);
 - Cód. Protheus e Referência (opcionais, reservados para uso futuro — P5).
+
+> **Atualizado (#22):** entraram tipo, validade, local, etiqueta e último inventário.
+
 - [ ] O item não tem saldo próprio no cadastro: o saldo nasce só pela entrada de material (HU17).
 - [ ] Item inativo não aceita novas entradas, mas continua no histórico.
 - [ ] O catálogo permite buscar por nome e ver o saldo total e o saldo por local.
@@ -622,12 +644,14 @@ Campos:
 ### DESCRIÇÃO
 
 - **Como:** Controlador de estoque ou Administrador
-- **Desejo:** cadastrar os equipamentos de patrimônio (notebook, câmera, ferramentas e similares) separados dos consumíveis
+- **Desejo:** cadastrar os equipamentos de patrimônio (notebook, câmera, ferramentas e similares) como itens do tipo Patrimônio
 - **Para que:** eu saiba onde cada equipamento está, sem que ele seja tratado como material de consumo
 
 ### DEFINIÇÃO DE NEGÓCIO
 
-Patrimônio não é consumido. Ele fica cadastrado no seu local para localização e inventário (P11). O cadastro é separado do de consumíveis, e Administrador e Controlador podem cadastrar (resposta 2 do produto). No MVP, o patrimônio só muda de lugar por transferência (HU18) ou sai por baixa patrimonial (HU19).
+Patrimônio não é consumido. Ele fica cadastrado no seu local para localização e inventário (P11). Administrador e Controlador podem cadastrar (resposta 2 do produto). No MVP, o patrimônio só muda de lugar por transferência (HU18) ou sai por baixa patrimonial (HU19).
+
+> **Atualizado (#18, #22):** patrimônio é um tipo de item no Catálogo de itens. Não há tela nem menu de Patrimônio, e os campos são os mesmos de Novo item (HU11), mais o nº de patrimônio.
 
 ### REFERÊNCIA
 
@@ -664,7 +688,7 @@ Patrimônio não é consumido. Ele fica cadastrado no seu local para localizaç�
 
 - Dado que sou Controlador
 - Quando cadastro o patrimônio "Câmera fotográfica"
-- Então ele aparece na lista de patrimônios e não aparece no catálogo de consumíveis
+- Então ele aparece no catálogo de itens com o tipo Patrimônio
 
 **Cenário: Patrimônio fora do totem**
 
@@ -672,7 +696,9 @@ Patrimônio não é consumido. Ele fica cadastrado no seu local para localizaç�
 - Quando um participante consulta os itens no totem do Maker
 - Então o "Notebook" não aparece
 
-## HU13 — Caixas de oficina nos depósitos externos
+## HU13 — Caixas de oficina nos depósitos externos (substituída pela #17)
+
+> **Não implementar.** A issue #17, de 19/12/2026, removeu a tela de Caixas de oficina. Caixa é um **tipo de local** em Locais e mapa (HU05, HU09), com Local, Tipo, Categoria e Resumo, e guarda itens. O texto abaixo fica só como histórico.
 
 ### DESCRIÇÃO
 
@@ -813,7 +839,7 @@ A oficina (ex.: "Robô Treme-Treme", "Light Play") acontece em um ambiente. A li
 - lista de materiais prevista (opcional) — itens consumíveis (HU11) com quantidade por realização.
 - [ ] A quantidade da lista respeita a regra de fração da unidade do item (HU08).
 - [ ] O mesmo item não pode aparecer duas vezes na lista da mesma oficina.
-- [ ] Patrimônio e caixa de oficina não entram na lista (não são consumidos — P11, P14).
+- [ ] Patrimônio não entra na lista (não é consumido — P11).
 - [ ] A responsividade deve estar contemplada.
 - [ ] A acessibilidade deve estar contemplada.
 
@@ -894,7 +920,7 @@ Os participantes fazem a retirada nos totens da sala, sem login (P7). Pode haver
 
 ### DEFINIÇÃO DE NEGÓCIO
 
-A entrada é a única forma de o saldo nascer ou aumentar (fora o ajuste com motivo). Vale para consumível, patrimônio e caixa de oficina. A validade é opcional (P15 — ex.: reagentes do Biomaker). A data de entrada e o usuário são gravados automaticamente (P6), e o saldo nunca é editado à mão.
+A entrada é a única forma de o saldo nascer ou aumentar (fora o ajuste com motivo). Vale para consumível e patrimônio, inclusive quando o local de destino é uma caixa (#17). A validade é opcional (P15 — ex.: reagentes do Biomaker). A data de entrada e o usuário são gravados automaticamente (P6), e o saldo nunca é editado à mão.
 
 ### REFERÊNCIA
 
@@ -917,7 +943,7 @@ A entrada é a única forma de o saldo nascer ou aumentar (fora o ajuste com mot
 
 - [ ] Campos: item (obrigatório, só itens ativos), local de destino (obrigatório), quantidade (obrigatória, maior que zero), validade (opcional) e observação (opcional — ex.: "1 com defeito").
 - [ ] A unidade é a do item e aparece só para leitura.
-- [ ] A quantidade respeita a regra de fração da unidade (HU08). Caixa de oficina aceita só inteiros (HU13).
+- [ ] A quantidade respeita a regra de fração da unidade (HU08).
 - [ ] Data/hora e usuário são gravados automaticamente e não podem ser alterados.
 - [ ] Ao salvar, o saldo do item no local aumenta na quantidade informada.
 - [ ] Entradas com validade diferente do mesmo item no mesmo local ficam separadas, para que a validade de cada uma não se perca (P15).
@@ -955,7 +981,7 @@ A entrada é a única forma de o saldo nascer ou aumentar (fora o ajuste com mot
 
 ### DEFINIÇÃO DE NEGÓCIO
 
-A transferência tira o saldo da origem e coloca no destino, na mesma operação. Ela vale para consumível, patrimônio e caixa de oficina; patrimônio e caixa de oficina só mudam de lugar por transferência (P11, P14, F5). A transferência não é atribuída a nenhuma turma (F2).
+A transferência tira o saldo da origem e coloca no destino, na mesma operação. Ela vale para consumível e patrimônio; patrimônio só muda de lugar por transferência (P11). Uma caixa pode ser a origem ou o destino, porque é um local (#17). A transferência não é atribuída a nenhuma turma (F2).
 
 ### REFERÊNCIA
 
@@ -986,11 +1012,11 @@ A transferência tira o saldo da origem e coloca no destino, na mesma operação
 
 ### BDD
 
-**Cenário: Transferir do depósito para o carrinho**
+**Cenário: Transferir da caixa para o carrinho**
 
-- Dado que a caixa "Light Play" tem 8 caixas no SAAN
-- Quando transfiro 2 caixas do SAAN para o carrinho MC02
-- Então o SAAN fica com 6 e o MC02 com 2
+- Dado que a caixa CX01 tem 40 unidades de "Pilha AA"
+- Quando transfiro 10 unidades da CX01 para o carrinho MC02
+- Então a CX01 fica com 30 e o MC02 com 10
 - E a transferência fica registrada com meu usuário e a data/hora
 
 **Cenário: Quantidade maior que o saldo**

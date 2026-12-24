@@ -1,5 +1,7 @@
 # Correções de casos de uso — worker A
 
+> **Relatório antigo, só como histórico. Não é requisito.** Parte do que está aqui foi desfeita depois (por exemplo, as telas de Caixas de oficina, pela #17). Antes de mudar algo, leia [DECISOES.md](../DECISOES.md).
+
 Arquivo Penpot: `44a908ac-e72e-813b-8008-fe93705d8415` · página **Telas**.
 Escopo: boards existentes e estados desses fluxos. Telas novas de produto atribuídas ao worker B ficam apenas referenciadas nos pontos de origem.
 

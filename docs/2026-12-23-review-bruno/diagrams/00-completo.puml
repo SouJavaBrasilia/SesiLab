@@ -51,7 +51,7 @@ totem |o--o{ evento_auditoria
 totem |o--o{ agendamento
 totem ||--o{ tentativa_bloqueada
 unidade ||--o{ item
-icone ||--o{ local
+icone |o--o{ local
 local ||--o{ inventario
 local__movimentacao |o--o{ movimentacao : 2 colunas
 local ||--o{ saldo
@@ -61,7 +61,7 @@ local__tentativa_bloqueada ||--o{ tentativa_bloqueada
 lote |o--o{ movimentacao
 lote ||--o{ saldo
 lote |o--o{ inventario_item
-categoria_local ||--o{ local
+categoria_local |o--o{ local
 importacao_arquivo ||--o{ importacao_linha
 movimentacao |o--o| movimentacao
 movimentacao |o--o{ importacao_linha

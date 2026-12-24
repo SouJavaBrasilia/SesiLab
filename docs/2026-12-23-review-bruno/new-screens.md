@@ -1,5 +1,7 @@
 # SESI LAB · Gestão de estoque — Telas novas (T20, T22, T30, T61, T62, Caixas de oficina e HU14)
 
+> **Relatório antigo, só como histórico. Não é requisito.** Parte do que está aqui foi desfeita depois (por exemplo, as telas de Caixas de oficina, pela #17). Antes de mudar algo, leia [DECISOES.md](../DECISOES.md).
+
 Especificação de execução dos boards que faltam no arquivo `bruno-review-Web`
 (`44a908ac-e72e-813b-8008-fe93705d8415`). Documento **offline**: nenhum board foi criado
 nesta tarefa; a criação acontece na tarefa de execução, com os scripts de

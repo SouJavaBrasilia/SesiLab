@@ -37,7 +37,7 @@ entity "**evento_auditoria**" as evento_auditoria <<T54>> #F1F5F9 {
   * id : bigint <<PK>>
   --
   * ocorrido_em : timestamp
-  usuario_id : bigint <<FK>>
+  * usuario_id : bigint <<FK>>
   * acao : varchar
   * entidade : varchar
   * entidade_id : bigint
@@ -106,11 +106,12 @@ entity "totem" as totem #FFFFFF;line.dashed {
   * id : bigint <<PK>>
 }
 note bottom of evento_auditoria
-  Responsável: usuario ou totem.
+  Evento do totem: usuario é quem liberou
+  o formulário (código).
 end note
 
 usuario |o--o{ link_acesso : 2 colunas
-usuario |o--o{ evento_auditoria
+usuario ||--o{ evento_auditoria
 ambiente |o--o{ evento_auditoria
 totem |o--o{ evento_auditoria
 usuario ||--o{ importacao
