@@ -1,0 +1,63 @@
+# Âncoras das fontes
+
+Caminhos a partir de `docs/`. Num hub (`docs/<dominio>/<func>/`), ponha `../../` antes.
+
+- Visão geral → `ARQUITETURA.md#visão-geral`
+- Princípios de organização → `ARQUITETURA.md#princípios-de-organização`
+- Áreas funcionais do sistema → `ARQUITETURA.md#áreas-funcionais-do-sistema`
+- Fluxo de desenvolvimento → `ARQUITETURA.md#fluxo-de-desenvolvimento`
+- 1. Qual fonte vale mais → `DECISOES.md#1-qual-fonte-vale-mais`
+- 2. Decidido: não desfazer → `DECISOES.md#2-decidido-não-desfazer`
+- 3. Em aberto: não inventar → `DECISOES.md#3-em-aberto-não-inventar`
+- 4. Antes de mudar qualquer coisa → `DECISOES.md#4-antes-de-mudar-qualquer-coisa`
+- 5. O que foi corrigido em 23/12/2026 → `DECISOES.md#5-o-que-foi-corrigido-em-23122026`
+- Ferramentas → `DESIGN-SYSTEM.md#ferramentas`
+- Fluxo de prototipação → `DESIGN-SYSTEM.md#fluxo-de-prototipação`
+- Padrões visuais e componentes → `DESIGN-SYSTEM.md#padrões-visuais-e-componentes`
+- Entrega e colaboração → `DESIGN-SYSTEM.md#entrega-e-colaboração`
+- HU01 — Login → `HISTORIA-DE-USUARIO.md#hu01--login`
+- HU02 — Cadastro de usuários → `HISTORIA-DE-USUARIO.md#hu02--cadastro-de-usuários`
+- HU03 — Permissões por perfil → `HISTORIA-DE-USUARIO.md#hu03--permissões-por-perfil`
+- HU04 — Cadastro de ambientes → `HISTORIA-DE-USUARIO.md#hu04--cadastro-de-ambientes`
+- HU05 — Cadastro de tipos de local → `HISTORIA-DE-USUARIO.md#hu05--cadastro-de-tipos-de-local`
+- HU06 — Cadastro de categorias de local → `HISTORIA-DE-USUARIO.md#hu06--cadastro-de-categorias-de-local`
+- HU08 — Cadastro de unidades de medida → `HISTORIA-DE-USUARIO.md#hu08--cadastro-de-unidades-de-medida`
+- HU09 — Cadastro de locais → `HISTORIA-DE-USUARIO.md#hu09--cadastro-de-locais`
+- HU10 — Mapa de ambientes e locais → `HISTORIA-DE-USUARIO.md#hu10--mapa-de-ambientes-e-locais`
+- HU11 — Cadastro de item consumível → `HISTORIA-DE-USUARIO.md#hu11--cadastro-de-item-consumível`
+- HU12 — Cadastro de patrimônio → `HISTORIA-DE-USUARIO.md#hu12--cadastro-de-patrimônio`
+- HU13 — Caixas de oficina nos depósitos externos (substituída pela #17) → `HISTORIA-DE-USUARIO.md#hu13--caixas-de-oficina-nos-depósitos-externos-substituída-pela-17`
+- HU14 — Cadastro de turmas → `HISTORIA-DE-USUARIO.md#hu14--cadastro-de-turmas`
+- HU15 — Cadastro de oficinas → `HISTORIA-DE-USUARIO.md#hu15--cadastro-de-oficinas`
+- HU16 — Cadastro de totens → `HISTORIA-DE-USUARIO.md#hu16--cadastro-de-totens`
+- HU18 — Transferência entre locais → `HISTORIA-DE-USUARIO.md#hu18--transferência-entre-locais`
+- HU19 — Ajuste e baixa de estoque → `HISTORIA-DE-USUARIO.md#hu19--ajuste-e-baixa-de-estoque`
+- HU20 — Histórico de movimentações → `HISTORIA-DE-USUARIO.md#hu20--histórico-de-movimentações`
+- HU21 — Cadastro de agendamento de oficina → `HISTORIA-DE-USUARIO.md#hu21--cadastro-de-agendamento-de-oficina`
+- HU22 — Agenda de oficinas → `HISTORIA-DE-USUARIO.md#hu22--agenda-de-oficinas`
+- Nosso propósito → `REUNIAO-2026-10-13.md#nosso-propósito`
+- Projeto em desenvolvimento → `REUNIAO-2026-10-13.md#projeto-em-desenvolvimento`
+- Alinhamentos → `REUNIAO-2026-10-13.md#alinhamentos`
+- Organização das entregas → `REUNIAO-2026-10-13.md#organização-das-entregas`
+- Como participar → `REUNIAO-2026-10-13.md#como-participar`
+- Resumo da reunião – Projeto SESILAB → `Resumo%20da%20reuni%C3%A3o%20%E2%80%93%20Projeto%20SESILAB.md#resumo-da-reunião--projeto-sesilab`
+- 1\. Objetivo principal do sistema → `Resumo%20da%20reuni%C3%A3o%20%E2%80%93%20Projeto%20SESILAB.md#1-objetivo-principal-do-sistema`
+- 2\. Perfis de acesso → `Resumo%20da%20reuni%C3%A3o%20%E2%80%93%20Projeto%20SESILAB.md#2-perfis-de-acesso`
+- 3\. Gestão de locais e ambientes → `Resumo%20da%20reuni%C3%A3o%20%E2%80%93%20Projeto%20SESILAB.md#3-gestão-de-locais-e-ambientes`
+- Etiquetas e QR Code → `Resumo%20da%20reuni%C3%A3o%20%E2%80%93%20Projeto%20SESILAB.md#etiquetas-e-qr-code`
+- 4\. Cadastro e classificação dos materiais → `Resumo%20da%20reuni%C3%A3o%20%E2%80%93%20Projeto%20SESILAB.md#4-cadastro-e-classificação-dos-materiais`
+- 5\. Controle de estoque e movimentações → `Resumo%20da%20reuni%C3%A3o%20%E2%80%93%20Projeto%20SESILAB.md#5-controle-de-estoque-e-movimentações`
+- Retirada por QR Code → `Resumo%20da%20reuni%C3%A3o%20%E2%80%93%20Projeto%20SESILAB.md#retirada-por-qr-code`
+- 6\. Inventário → `Resumo%20da%20reuni%C3%A3o%20%E2%80%93%20Projeto%20SESILAB.md#6-inventário`
+- 7\. Importação, exportação e movimentação em massa → `Resumo%20da%20reuni%C3%A3o%20%E2%80%93%20Projeto%20SESILAB.md#7-importação-exportação-e-movimentação-em-massa`
+- 8\. Controle de oficinas e montagem de kits → `Resumo%20da%20reuni%C3%A3o%20%E2%80%93%20Projeto%20SESILAB.md#8-controle-de-oficinas-e-montagem-de-kits`
+- Cadastro de oficinas → `Resumo%20da%20reuni%C3%A3o%20%E2%80%93%20Projeto%20SESILAB.md#cadastro-de-oficinas`
+- Templates de oficinas → `Resumo%20da%20reuni%C3%A3o%20%E2%80%93%20Projeto%20SESILAB.md#templates-de-oficinas`
+- Integração com agendamento → `Resumo%20da%20reuni%C3%A3o%20%E2%80%93%20Projeto%20SESILAB.md#integração-com-agendamento`
+- Preparação e consumo dos kits → `Resumo%20da%20reuni%C3%A3o%20%E2%80%93%20Projeto%20SESILAB.md#preparação-e-consumo-dos-kits`
+- Oficinas itinerantes → `Resumo%20da%20reuni%C3%A3o%20%E2%80%93%20Projeto%20SESILAB.md#oficinas-itinerantes`
+- 9\. Regras específicas de consumo → `Resumo%20da%20reuni%C3%A3o%20%E2%80%93%20Projeto%20SESILAB.md#9-regras-específicas-de-consumo`
+- 10\. Dashboard, alertas e relatórios → `Resumo%20da%20reuni%C3%A3o%20%E2%80%93%20Projeto%20SESILAB.md#10-dashboard-alertas-e-relatórios`
+- 11\. Pontos pendentes de definição → `Resumo%20da%20reuni%C3%A3o%20%E2%80%93%20Projeto%20SESILAB.md#11-pontos-pendentes-de-definição`
+- 12\. Priorização sugerida para desenvolvimento → `Resumo%20da%20reuni%C3%A3o%20%E2%80%93%20Projeto%20SESILAB.md#12-priorização-sugerida-para-desenvolvimento`
+- 13\. Conclusão e direcionamento técnico → `Resumo%20da%20reuni%C3%A3o%20%E2%80%93%20Projeto%20SESILAB.md#13-conclusão-e-direcionamento-técnico`

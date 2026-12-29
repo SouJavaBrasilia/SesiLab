@@ -6,6 +6,7 @@ O projeto é uma experiência colaborativa de desenvolvimento, voltada principal
 
 ## Conteúdos
 
+- **[Wiki do projeto](index.md)** — comece aqui para achar regras, telas, dados e questões em aberto de cada funcionalidade.
 - **[Decisões em vigor](DECISOES.md) — leia primeiro.** O que vale quando os documentos discordam e o que ainda está em aberto.
 - [Histórias de usuário](HISTORIA-DE-USUARIO.md) — de 28/10/2026, com notas onde uma issue mudou a regra.
 - [Revisão de 23/12/2026](2026-12-23-review-bruno/) — banco de dados, diagramas e relatórios da revisão do protótipo.
