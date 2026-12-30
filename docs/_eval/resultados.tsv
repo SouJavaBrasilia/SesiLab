@@ -1,0 +1,212 @@
+faixa	n	modelo	score	status	tempo	nota-alvo
+cadastros	0	-	14.156	keep	-	baseline
+estoque	0	-	21.186	keep	-	baseline
+referencia	0	-	1.429	keep	-	baseline
+acesso	0	-	19.026	keep	-	baseline
+painel	0	-	22.5	keep	-	baseline
+oficinas	0	-	9.481	keep	-	baseline
+fluxos	0	-	9.13	keep	-	baseline
+fluxos	1	deepseek-v4.1-flash-free	17.826	keep	27s	fluxos/index.md 
+acesso	1	deepseek-v4.1-flash-free	31.883	keep	42s	acesso/acesso.md 
+painel	1	deepseek-v4.1-flash-free	45.0	keep	48s	painel/painel.md 
+referencia	1	deepseek-v4.1-flash-free	15.714	keep	54s	banco-de-dados.md 
+fluxos	2	deepseek-v4.1-flash-free	29.565	keep	58s	fluxos/entrada-reposicao.md 
+referencia	2	deepseek-v4.1-flash-free	30.0	keep	34s	casos-de-uso.md 
+referencia	3	deepseek-v4.1-flash-free	44.286	keep	41s	fluxo-de-trabalho.md 
+cadastros	1	deepseek-v4.1-flash-free	33.961	keep	140s	cadastros/locais/locais.md 
+acesso	2	deepseek-v4.1-flash-free	50.13	keep	103s	acesso/auditoria/auditoria.md 
+painel	2	deepseek-v4.1-flash-free	73.864	keep	103s	painel/alertas/alertas.md 
+acesso	3	deepseek-v4.1-flash-free	50.13	crash	8s	acesso/login/login.md 
+painel	3	deepseek-v4.1-flash-free	73.864	crash	3s	painel/relatorios/relatorios.md 
+estoque	1	deepseek-v4.1-flash-free	33.235	keep	158s	estoque/itens/itens.md 
+acesso	4	muse-ember-1.1-free	50.13	crash	3s	acesso/usuarios/usuarios.md 
+referencia	4	deepseek-v4.1-flash-free	44.286	crash	28s	glossario.md 
+estoque	2	deepseek-v4.1-flash-free	33.235	crash	2s	estoque/estoque.md 
+acesso	5	mimo-v2.6-flash-free	50.13	crash	5s	acesso/permissoes/permissoes.md 
+estoque	3	muse-ember-1.1-free	33.235	crash	4s	estoque/historico/historico.md 
+oficinas	1	deepseek-v4.1-flash-free	29.257	keep	166s	oficinas/agenda/agenda.md 
+estoque	4	mimo-v2.6-flash-free	33.235	crash	2s	estoque/transferencia/transferencia.md 
+estoque	5	hy4-flash-free	33.235	crash	4s	estoque/entrada/entrada.md 
+estoque	6	deepseek-v4.1-flash-free	33.235	crash	3s	estoque/estoque.md 
+fluxos	3	deepseek-v4.1-flash-free	41.304	keep	93s	fluxos/estoque-baixo.md 
+painel	4	muse-ember-1.1-free	73.864	crash	32s	painel/relatorios/relatorios.md 
+estoque	7	muse-ember-1.1-free	33.235	crash	13s	estoque/historico/historico.md 
+fluxos	4	deepseek-v4.1-flash-free	41.304	crash	7s	fluxos/importacao-planilhas.md 
+painel	5	mimo-v2.6-flash-free	73.864	crash	1s	painel/relatorios/relatorios.md 
+estoque	8	mimo-v2.6-flash-free	33.235	crash	2s	estoque/transferencia/transferencia.md 
+acesso	6	hy4-flash-free	50.13	crash	27s	acesso/login/login.md 
+painel	6	hy4-flash-free	73.864	crash	2s	painel/relatorios/relatorios.md 
+estoque	9	hy4-flash-free	33.235	crash	2s	estoque/ajuste-baixa/ajuste-baixa.md 
+oficinas	2	deepseek-v4.1-flash-free	29.257	crash	27s	oficinas/retirada/retirada.md 
+fluxos	5	muse-ember-1.1-free	41.304	crash	2s	fluxos/inventario.md 
+acesso	7	deepseek-v4.1-flash-free	50.13	crash	2s	acesso/usuarios/usuarios.md 
+painel	7	deepseek-v4.1-flash-free	73.864	crash	2s	painel/relatorios/relatorios.md 
+estoque	10	deepseek-v4.1-flash-free	33.235	crash	2s	estoque/importacao/importacao.md 
+oficinas	3	muse-ember-1.1-free	29.257	crash	2s	oficinas/turmas/turmas.md 
+acesso	8	muse-ember-1.1-free	50.13	crash	2s	acesso/permissoes/permissoes.md 
+fluxos	6	mimo-v2.6-flash-free	41.304	crash	2s	fluxos/login.md 
+painel	8	muse-ember-1.1-free	73.864	crash	2s	painel/relatorios/relatorios.md 
+estoque	11	muse-ember-1.1-free	33.235	crash	2s	estoque/inventario/inventario.md 
+oficinas	4	mimo-v2.6-flash-free	29.257	crash	2s	oficinas/oficinas.md 
+acesso	9	mimo-v2.6-flash-free	50.13	crash	2s	acesso/login/login.md 
+painel	9	mimo-v2.6-flash-free	73.864	crash	2s	painel/relatorios/relatorios.md 
+estoque	12	mimo-v2.6-flash-free	33.235	crash	2s	estoque/entrada/entrada.md 
+oficinas	5	hy4-flash-free	29.257	crash	2s	oficinas/cadastro-oficinas/cadastro-oficinas.md 
+fluxos	7	hy4-flash-free	41.304	crash	2s	fluxos/oficina-com-turma.md 
+acesso	10	hy4-flash-free	50.13	crash	2s	acesso/usuarios/usuarios.md 
+painel	10	hy4-flash-free	73.864	crash	2s	painel/relatorios/relatorios.md 
+estoque	13	hy4-flash-free	33.235	crash	2s	estoque/estoque.md 
+oficinas	6	deepseek-v4.1-flash-free	29.257	crash	2s	oficinas/retirada/retirada.md 
+acesso	11	deepseek-v4.1-flash-free	50.13	crash	2s	acesso/permissoes/permissoes.md 
+fluxos	8	deepseek-v4.1-flash-free	41.304	crash	2s	fluxos/transferencia.md 
+estoque	14	deepseek-v4.1-flash-free	33.235	crash	2s	estoque/historico/historico.md 
+oficinas	7	muse-ember-1.1-free	29.257	crash	2s	oficinas/turmas/turmas.md 
+acesso	12	muse-ember-1.1-free	50.13	crash	2s	acesso/login/login.md 
+cadastros	2	deepseek-v4.1-flash-free	53.766	keep	67s	cadastros/unidades-categorias/unidades-categorias.md 
+estoque	15	muse-ember-1.1-free	33.235	crash	2s	estoque/transferencia/transferencia.md 
+oficinas	8	mimo-v2.6-flash-free	29.257	crash	2s	oficinas/oficinas.md 
+acesso	13	mimo-v2.6-flash-free	50.13	crash	2s	acesso/usuarios/usuarios.md 
+fluxos	9	muse-ember-1.1-free	41.304	crash	2s	fluxos/importacao-planilhas.md 
+cadastros	3	deepseek-v4.1-flash-free	53.766	crash	2s	cadastros/cadastros.md 
+estoque	16	mimo-v2.6-flash-free	33.235	crash	2s	estoque/ajuste-baixa/ajuste-baixa.md 
+oficinas	9	hy4-flash-free	29.257	crash	2s	oficinas/cadastro-oficinas/cadastro-oficinas.md 
+acesso	14	hy4-flash-free	50.13	crash	2s	acesso/permissoes/permissoes.md 
+cadastros	4	muse-ember-1.1-free	53.766	crash	2s	cadastros/ambientes/ambientes.md 
+fluxos	10	mimo-v2.6-flash-free	41.304	crash	2s	fluxos/inventario.md 
+estoque	17	hy4-flash-free	33.235	crash	2s	estoque/importacao/importacao.md 
+oficinas	10	deepseek-v4.1-flash-free	29.257	crash	2s	oficinas/retirada/retirada.md 
+referencia	5	muse-ember-1.1-free	58.571	keep	56s	telas/index.md 
+acesso	15	deepseek-v4.1-flash-free	50.13	crash	2s	acesso/login/login.md 
+cadastros	5	mimo-v2.6-flash-free	53.766	crash	2s	cadastros/totens/totens.md 
+estoque	18	deepseek-v4.1-flash-free	33.235	crash	2s	estoque/inventario/inventario.md 
+oficinas	11	muse-ember-1.1-free	29.257	crash	2s	oficinas/turmas/turmas.md 
+referencia	6	muse-ember-1.1-free	58.571	crash	2s	index.md 
+acesso	16	muse-ember-1.1-free	50.13	crash	2s	acesso/usuarios/usuarios.md 
+fluxos	11	hy4-flash-free	41.304	crash	2s	fluxos/login.md 
+cadastros	6	hy4-flash-free	53.766	crash	2s	cadastros/cadastros.md 
+estoque	19	muse-ember-1.1-free	33.235	crash	2s	estoque/entrada/entrada.md 
+oficinas	12	mimo-v2.6-flash-free	29.257	crash	2s	oficinas/oficinas.md 
+referencia	7	mimo-v2.6-flash-free	58.571	crash	2s	glossario.md 
+cadastros	7	deepseek-v4.1-flash-free	53.766	crash	2s	cadastros/ambientes/ambientes.md 
+estoque	20	mimo-v2.6-flash-free	33.235	crash	2s	estoque/estoque.md 
+oficinas	13	hy4-flash-free	29.257	crash	2s	oficinas/cadastro-oficinas/cadastro-oficinas.md 
+fluxos	12	deepseek-v4.1-flash-free	41.304	crash	2s	fluxos/oficina-com-turma.md 
+referencia	8	hy4-flash-free	58.571	crash	2s	index.md 
+cadastros	8	muse-ember-1.1-free	53.766	crash	2s	cadastros/totens/totens.md 
+estoque	21	hy4-flash-free	33.235	crash	2s	estoque/historico/historico.md 
+oficinas	14	deepseek-v4.1-flash-free	29.257	crash	2s	oficinas/retirada/retirada.md 
+referencia	9	deepseek-v4.1-flash-free	58.571	crash	2s	glossario.md 
+fluxos	13	muse-ember-1.1-free	41.304	crash	2s	fluxos/transferencia.md 
+cadastros	9	mimo-v2.6-flash-free	53.766	crash	2s	cadastros/cadastros.md 
+estoque	22	deepseek-v4.1-flash-free	33.235	crash	2s	estoque/transferencia/transferencia.md 
+oficinas	15	muse-ember-1.1-free	29.257	crash	2s	oficinas/turmas/turmas.md 
+referencia	10	muse-ember-1.1-free	58.571	crash	2s	index.md 
+cadastros	10	hy4-flash-free	53.766	crash	2s	cadastros/ambientes/ambientes.md 
+oficinas	16	mimo-v2.6-flash-free	29.257	crash	2s	oficinas/oficinas.md 
+fluxos	14	mimo-v2.6-flash-free	41.304	crash	2s	fluxos/importacao-planilhas.md 
+referencia	11	mimo-v2.6-flash-free	58.571	crash	2s	glossario.md 
+cadastros	11	deepseek-v4.1-flash-free	53.766	crash	2s	cadastros/totens/totens.md 
+referencia	12	hy4-flash-free	58.571	crash	2s	index.md 
+fluxos	15	hy4-flash-free	41.304	crash	2s	fluxos/inventario.md 
+cadastros	12	muse-ember-1.1-free	53.766	crash	2s	cadastros/cadastros.md 
+referencia	13	deepseek-v4.1-flash-free	58.571	crash	2s	glossario.md 
+cadastros	13	mimo-v2.6-flash-free	53.766	crash	2s	cadastros/ambientes/ambientes.md 
+referencia	14	muse-ember-1.1-free	58.571	crash	2s	index.md 
+fluxos	16	deepseek-v4.1-flash-free	41.304	crash	1s	fluxos/login.md 
+cadastros	14	hy4-flash-free	53.766	crash	2s	cadastros/totens/totens.md 
+referencia	15	mimo-v2.6-flash-free	58.571	crash	2s	glossario.md 
+fluxos	17	muse-ember-1.1-free	41.304	crash	2s	fluxos/oficina-com-turma.md 
+cadastros	15	deepseek-v4.1-flash-free	53.766	crash	1s	cadastros/cadastros.md 
+referencia	16	hy4-flash-free	58.571	crash	2s	index.md 
+cadastros	16	muse-ember-1.1-free	53.766	crash	2s	cadastros/ambientes/ambientes.md 
+fluxos	18	mimo-v2.6-flash-free	41.304	crash	2s	fluxos/transferencia.md 
+referencia	17	deepseek-v4.1-flash-free	58.571	crash	2s	glossario.md 
+referencia	18	muse-ember-1.1-free	58.571	crash	1s	index.md 
+painel	0	-	73.864	keep	-	baseline
+painel	11	opencode-go/iceman-contributor-free	73.864	crash	1s	painel/relatorios/relatorios.md 
+painel	12	opencode-go/iceman-contributor-free	73.864	crash	1s	painel/relatorios/relatorios.md 
+painel	0	-	73.864	keep	-	baseline
+acesso	0	-	50.13	keep	-	baseline
+oficinas	0	-	29.257	keep	-	baseline
+estoque	0	-	33.235	keep	-	baseline
+cadastros	0	-	53.766	keep	-	baseline
+oficinas	17	opencode/deepseek-v4.1-flash-free	29.257	cota	4s	oficinas/retirada/retirada.md volta em 71 min
+cadastros	17	opencode/deepseek-v4.1-flash-free	53.766	cota	4s	cadastros/ambientes/ambientes.md volta em 69 min
+estoque	23	opencode/deepseek-v4.1-flash-free	33.235	cota	4s	estoque/historico/historico.md volta em 69 min
+acesso	17	opencode/deepseek-v4.1-flash-free	50.13	cota	4s	acesso/login/login.md volta em 73 min
+painel	13	opencode/deepseek-v4.1-flash-free	73.864	cota	4s	painel/relatorios/relatorios.md volta em 70 min
+openrouter	-	orfree/glm	30.3	discard	104s	painel/relatorios/relatorios.md sem página: {"type": "provider.rate-limit", "message": "Provider returned error", "status": 404, "response": {"body": "{\"error\":{\"message\":\"Provider returned error\",\"code\":404,\"metadata\":{\"raw\":\"{\\\
+openrouter	-	openrouter/free	22.12	discard	16s	acesso/login/login.md sem página: sem front matter: Hermes couldn't start the model connection: Gateway could not start: the gateway exited with status 0 before it could serve:. Your message was not sent. Run  `hermes doctor` to check the setup, or /model to pick a different provider.
+openrouter	-	openrouter/free	30.3	discard	20s	painel/relatorios/relatorios.md sem página: sem front matter: Hermes couldn't start the model connection: Gateway could not start: the gateway exited with status 0 before it could serve:. Your message was not sent. Run  `hermes doctor` to check the setup, or /model to pick a different provider.
+openrouter	-	openrouter/free	14.85	discard	23s	estoque/transferencia/transferencia.md sem página: sem front matter: Hermes couldn't start the model connection: Gateway could not start: the gateway exited with status 0 before it could serve:. Your message was not sent. Run  `hermes doctor` to check the setup, or /model to pick a different provider.
+direto	-	claude-sonnet-5-6	100.0	keep	37s	oficinas/turmas/turmas.md volta 1: 100.0 
+direto	-	claude-sonnet-5-6	100.0	keep	38s	estoque/inventario/inventario.md volta 1: 100.0 
+direto	-	claude-sonnet-5-6	100.0	keep	39s	acesso/permissoes/permissoes.md volta 1: 100.0 
+direto	-	claude-sonnet-5-6	100.0	keep	40s	estoque/historico/historico.md volta 1: 100.0 
+direto	-	claude-sonnet-5-6	100.0	keep	42s	cadastros/ambientes/ambientes.md volta 1: 100.0 
+direto	-	claude-sonnet-5-6	100.0	keep	43s	acesso/usuarios/usuarios.md volta 1: 100.0 
+direto	-	claude-sonnet-5-6	100.0	keep	54s	estoque/importacao/importacao.md volta 1: 100.0 
+direto	-	claude-sonnet-5-6	100.0	keep	62s	cadastros/totens/totens.md volta 2: 100.0 
+direto	-	claude-sonnet-5-6	100.0	keep	69s	estoque/ajuste-baixa/ajuste-baixa.md volta 2: 100.0 
+direto	-	claude-sonnet-5-6	100.0	keep	70s	estoque/entrada/entrada.md volta 2: 100.0 
+direto	-	claude-sonnet-5-6	100.0	keep	43s	oficinas/cadastro-oficinas/cadastro-oficinas.md volta 1: 100.0 
+direto	-	claude-sonnet-5-6	90.91	keep	86s	oficinas/retirada/retirada.md volta 2: 90.91 
+direto	-	claude-sonnet-5-6	100.0	keep	9s	cadastros/cadastros.md volta 1: 100.0 
+direto	-	claude-sonnet-5-6	100.0	keep	9s	oficinas/oficinas.md volta 1: 100.0 
+direto	-	claude-sonnet-5-6	100.0	keep	23s	fluxos/inventario.md volta 1: 100.0 
+direto	-	claude-sonnet-5-6	100.0	keep	27s	fluxos/importacao-planilhas.md volta 1: 100.0 
+direto	-	claude-sonnet-5-6	100.0	keep	33s	fluxos/oficina-com-turma.md volta 1: 100.0 
+direto	-	claude-sonnet-5-6	100.0	keep	48s	glossario.md volta 1: 100.0 
+direto	-	claude-sonnet-5-6	90.91	discard	79s	oficinas/retirada/retirada.md volta 2: 90.75 
+openrouter	-	openrouter/free	30.3	discard	250s	painel/relatorios/relatorios.md sem página: sem front matter: Session: local-603dd262e235770480c57e845d619ebd2ff903356eaa50841f308bae188616b1
+openrouter	-	openrouter/free	22.12	discard	254s	acesso/login/login.md sem página: sem front matter: Session: local-c3f8237a5d5564d8fef8185fe32824f704e2a452c1cd40e4a2c1e35ebda533fe
+openrouter	-	openrouter/free	14.85	discard	258s	estoque/transferencia/transferencia.md sem página: sem front matter: Session: local-9932d140c9d28f3a09fad00d4be20844d3a4532a00f80738675e32b8f9cb7f11
+direto	-	claude-sonnet-5-6	100.0	keep	38s	acesso/login/login.md volta 1: 100.0 
+direto	-	claude-sonnet-5-6	100.0	keep	38s	painel/relatorios/relatorios.md volta 1: 100.0 
+direto	-	claude-sonnet-5-6	100.0	keep	54s	estoque/transferencia/transferencia.md volta 1: 100.0 
+direto	-	claude-sonnet-5-6	100.0	keep	14s	estoque/estoque.md volta 1: 100.0 
+direto	-	claude-sonnet-5-6	100.0	keep	24s	fluxos/login.md volta 1: 100.0 
+direto	-	claude-sonnet-5-6	100.0	keep	26s	fluxos/transferencia.md volta 1: 100.0 
+direto	-	claude-sonnet-5-6	79.29	keep	54s	index.md volta 2: 65.0 
+direto	-	claude-sonnet-5-6	100.0	keep	39s	index.md volta 1: 100.0 
+direto	-	claude-sonnet-5-6	100.0	keep	14s	estoque/estoque.md volta 1: 100.0 
+direto	-	claude-sonnet-5-6	100.0	keep	25s	cadastros/ambientes/ambientes.md volta 1: 100.0 
+direto	-	claude-sonnet-5-6	96.97	keep	33s	acesso/login/login.md volta 1: 96.97 
+direto	-	claude-sonnet-5-6	100.0	keep	35s	acesso/permissoes/permissoes.md volta 1: 100.0 
+direto	-	claude-sonnet-5-6	100.0	keep	38s	acesso/usuarios/usuarios.md volta 1: 100.0 
+direto	-	claude-sonnet-5-6	100.0	keep	39s	estoque/entrada/entrada.md volta 1: 100.0 
+direto	-	claude-sonnet-5-6	99.74	keep	44s	cadastros/locais/locais.md volta 1: 99.74 
+direto	-	claude-sonnet-5-6	97.73	keep	44s	estoque/itens/itens.md volta 1: 97.73 
+direto	-	claude-sonnet-5-6	100.0	keep	55s	cadastros/totens/totens.md volta 2: 100.0 
+direto	-	claude-sonnet-5-6	100.0	keep	45s	estoque/historico/historico.md volta 1: 100.0 
+direto	-	claude-sonnet-5-6	100.0	keep	31s	estoque/inventario/inventario.md volta 1: 100.0 
+direto	-	claude-sonnet-5-6	100.0	keep	26s	oficinas/turmas/turmas.md volta 1: 100.0 
+direto	-	claude-sonnet-5-6	100.0	keep	39s	estoque/ajuste-baixa/ajuste-baixa.md volta 1: 100.0 
+direto	-	claude-sonnet-5-6	100.0	keep	31s	fluxos/transferencia.md volta 1: 100.0 
+direto	-	claude-sonnet-5-6	100.0	keep	18s	fluxos/importacao-planilhas.md volta 1: 100.0 
+direto	-	claude-sonnet-5-6	98.48	keep	81s	estoque/transferencia/transferencia.md volta 2: 98.48 
+direto	-	claude-sonnet-5-6	100.0	keep	29s	fluxos/login.md volta 1: 100.0 
+direto	-	claude-sonnet-5-6	100.0	keep	19s	fluxos/estoque-baixo.md volta 1: 100.0 
+direto	-	claude-sonnet-5-6	100.0	keep	28s	painel/relatorios/relatorios.md volta 1: 100.0 
+direto	-	claude-sonnet-5-6	100.0	keep	15s	casos-de-uso.md volta 1: 100.0 
+direto	-	claude-sonnet-5-6	100.0	keep	18s	fluxo-de-trabalho.md volta 1: 100.0 
+direto	-	claude-sonnet-5-6	100.0	keep	35s	telas/index.md volta 1: 100.0 
+direto	-	claude-sonnet-5-6	100.0	keep	34s	banco-de-dados.md volta 1: 100.0 
+direto	-	claude-sonnet-5-6	100.0	keep	78s	oficinas/agenda/agenda.md volta 2: 100.0 
+direto	-	claude-sonnet-5-6	90.79	keep	78s	oficinas/retirada/retirada.md volta 2: 90.79 
+direto	-	claude-sonnet-5-6	100.0	keep	80s	painel/alertas/alertas.md volta 2: 100.0 
+direto	-	claude-sonnet-5-6	100.0	keep	20s	fluxos/inventario.md volta 1: 100.0 
+direto	-	claude-sonnet-5-6	100.0	keep	23s	acesso/auditoria/auditoria.md volta 1: 100.0 
+direto	-	claude-sonnet-5-6	100.0	keep	24s	cadastros/ambientes/ambientes.md volta 1: 100.0 
+direto	-	claude-sonnet-5-6	100.0	keep	25s	fluxos/entrada-reposicao.md volta 1: 100.0 
+direto	-	claude-sonnet-5-6	100.0	keep	35s	acesso/permissoes/permissoes.md volta 1: 100.0 
+direto	-	claude-sonnet-5-6	99.88	keep	38s	oficinas/agenda/agenda.md volta 1: 99.88 
+direto	-	claude-sonnet-5-6	100.0	keep	39s	estoque/entrada/entrada.md volta 1: 100.0 
+direto	-	claude-sonnet-5-6	99.8	keep	42s	estoque/importacao/importacao.md volta 1: 99.8 
+direto	-	claude-sonnet-5-6	100.0	keep	25s	fluxos/oficina-com-turma.md volta 1: 100.0 
+direto	-	claude-sonnet-5-6	97.4	keep	48s	cadastros/locais/locais.md volta 1: 97.4 
+direto	-	claude-sonnet-5-6	100.0	keep	16s	fluxo-de-trabalho.md volta 1: 100.0 
+direto	-	claude-sonnet-5-6	100.0	keep	28s	banco-de-dados.md volta 1: 100.0 
+direto	-	claude-sonnet-5-6	100.0	keep	34s	telas/index.md volta 1: 100.0 
+direto	-	claude-sonnet-5-6	100.0	keep	36s	painel/alertas/alertas.md volta 1: 100.0 
+direto	-	claude-sonnet-5-6	90.91	keep	86s	oficinas/retirada/retirada.md volta 2: 90.91 

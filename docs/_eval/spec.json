@@ -1,0 +1,488 @@
+{
+ "hubs": {
+  "acesso/login": {
+   "nome": "Login e recuperação de acesso",
+   "hu": [
+    "HU01"
+   ],
+   "t": [],
+   "tab": [
+    "usuario",
+    "link_acesso"
+   ],
+   "issue": [
+    3,
+    26
+   ],
+   "dec": [],
+   "aberto": [],
+   "penpot": "^00 · "
+  },
+  "acesso/usuarios": {
+   "nome": "Cadastro de usuários",
+   "hu": [
+    "HU02"
+   ],
+   "t": [
+    "T60"
+   ],
+   "tab": [
+    "usuario"
+   ],
+   "issue": [
+    10
+   ],
+   "dec": [],
+   "aberto": [],
+   "penpot": "^T60|^Janela · (Usuário salvo|Redefinir acesso|Link (copiado|gerado))"
+  },
+  "acesso/permissoes": {
+   "nome": "Permissões por perfil",
+   "hu": [
+    "HU03"
+   ],
+   "t": [],
+   "tab": [],
+   "issue": [
+    3
+   ],
+   "dec": [],
+   "aberto": [
+    6
+   ],
+   "penpot": "^HU03"
+  },
+  "acesso/auditoria": {
+   "nome": "Auditoria",
+   "hu": [],
+   "t": [
+    "T54"
+   ],
+   "tab": [
+    "evento_auditoria"
+   ],
+   "issue": [
+    1
+   ],
+   "dec": [
+    5
+   ],
+   "aberto": [],
+   "penpot": "^T54"
+  },
+  "cadastros/ambientes": {
+   "nome": "Ambientes",
+   "hu": [
+    "HU04"
+   ],
+   "t": [
+    "T61"
+   ],
+   "tab": [
+    "ambiente"
+   ],
+   "issue": [
+    3
+   ],
+   "dec": [],
+   "aberto": [],
+   "penpot": "Ambientes( ·|$)"
+  },
+  "cadastros/locais": {
+   "nome": "Locais, tipos, categorias e mapa",
+   "hu": [
+    "HU05",
+    "HU06",
+    "HU09",
+    "HU10"
+   ],
+   "t": [
+    "T22",
+    "T23",
+    "T61"
+   ],
+   "tab": [
+    "local",
+    "tipo_local",
+    "categoria_local",
+    "icone"
+   ],
+   "issue": [
+    15,
+    17
+   ],
+   "dec": [
+    0
+   ],
+   "aberto": [
+    0,
+    3,
+    9,
+    13
+   ],
+   "penpot": "^HU09|^T22|^Janela · (Desativar local|Categorias de local|Tipos de local|Ícones|Impressão)|^T61.*(Categorias de local|Tipos de local|Ícones)"
+  },
+  "cadastros/unidades-categorias": {
+   "nome": "Unidades de medida e categorias de item",
+   "hu": [
+    "HU08"
+   ],
+   "t": [
+    "T61"
+   ],
+   "tab": [
+    "unidade",
+    "categoria_item"
+   ],
+   "issue": [
+    21
+   ],
+   "dec": [
+    3,
+    9
+   ],
+   "aberto": [
+    2
+   ],
+   "penpot": "Categorias de item|Unidades"
+  },
+  "cadastros/totens": {
+   "nome": "Totens (tablets dos ambientes)",
+   "hu": [
+    "HU16"
+   ],
+   "t": [
+    "T63"
+   ],
+   "tab": [
+    "totem"
+   ],
+   "issue": [
+    1
+   ],
+   "dec": [],
+   "aberto": [],
+   "penpot": "^T63|Totens ·"
+  },
+  "estoque/itens": {
+   "nome": "Catálogo e cadastro de itens",
+   "hu": [
+    "HU11",
+    "HU12"
+   ],
+   "t": [
+    "T20",
+    "T21"
+   ],
+   "tab": [
+    "item",
+    "bem_patrimonial"
+   ],
+   "issue": [
+    13,
+    18,
+    20,
+    22
+   ],
+   "dec": [
+    1,
+    2,
+    4,
+    10
+   ],
+   "aberto": [
+    2,
+    4,
+    10,
+    11
+   ],
+   "penpot": "^HU1[12]|^T20|^T61 · Configuração|^Janela · Arquivo gerado"
+  },
+  "estoque/entrada": {
+   "nome": "Entrada de material, lotes e saldo",
+   "hu": [],
+   "t": [
+    "T30"
+   ],
+   "tab": [
+    "lote",
+    "saldo"
+   ],
+   "issue": [
+    1,
+    5
+   ],
+   "dec": [],
+   "aberto": [],
+   "penpot": "^T30|Entrada registrada"
+  },
+  "estoque/transferencia": {
+   "nome": "Transferência entre locais",
+   "hu": [
+    "HU18"
+   ],
+   "t": [
+    "T31"
+   ],
+   "tab": [
+    "movimentacao"
+   ],
+   "issue": [
+    20
+   ],
+   "dec": [
+    2
+   ],
+   "aberto": [],
+   "penpot": "^T31|Peça transferida"
+  },
+  "estoque/ajuste-baixa": {
+   "nome": "Ajuste e baixa",
+   "hu": [
+    "HU19"
+   ],
+   "t": [
+    "T32"
+   ],
+   "tab": [],
+   "issue": [
+    5
+   ],
+   "dec": [],
+   "aberto": [],
+   "penpot": "^T32|(Ajuste|Baixa) registrad"
+  },
+  "estoque/historico": {
+   "nome": "Histórico de movimentações",
+   "hu": [
+    "HU20"
+   ],
+   "t": [
+    "T34"
+   ],
+   "tab": [
+    "movimentacao"
+   ],
+   "issue": [
+    5
+   ],
+   "dec": [
+    5
+   ],
+   "aberto": [],
+   "penpot": "^T34|[Ee]storn|^Movimentações"
+  },
+  "estoque/inventario": {
+   "nome": "Inventário",
+   "hu": [],
+   "t": [],
+   "tab": [
+    "inventario",
+    "inventario_item"
+   ],
+   "issue": [
+    1
+   ],
+   "dec": [],
+   "aberto": [
+    12
+   ],
+   "penpot": "^Inventário"
+  },
+  "estoque/importacao": {
+   "nome": "Importação das planilhas",
+   "hu": [],
+   "t": [
+    "T62"
+   ],
+   "tab": [
+    "importacao",
+    "importacao_arquivo",
+    "importacao_linha"
+   ],
+   "issue": [
+    1
+   ],
+   "dec": [
+    6
+   ],
+   "aberto": [],
+   "penpot": "^T62|Correções salvas|Continue no"
+  },
+  "oficinas/turmas": {
+   "nome": "Turmas",
+   "hu": [
+    "HU14"
+   ],
+   "t": [
+    "T40"
+   ],
+   "tab": [
+    "turma"
+   ],
+   "issue": [
+    12
+   ],
+   "dec": [
+    8
+   ],
+   "aberto": [
+    14
+   ],
+   "penpot": "^HU14|Nova turma|Turma reativada"
+  },
+  "oficinas/cadastro-oficinas": {
+   "nome": "Cadastro de oficinas e lista de materiais",
+   "hu": [
+    "HU15"
+   ],
+   "t": [
+    "T41"
+   ],
+   "tab": [
+    "oficina",
+    "oficina_material"
+   ],
+   "issue": [
+    14
+   ],
+   "dec": [],
+   "aberto": [
+    7
+   ],
+   "penpot": "^HU15|Adicionar materiais"
+  },
+  "oficinas/agenda": {
+   "nome": "Agenda e agendamento de oficinas",
+   "hu": [
+    "HU21",
+    "HU22"
+   ],
+   "t": [
+    "T10",
+    "T11",
+    "T12"
+   ],
+   "tab": [
+    "agendamento"
+   ],
+   "issue": [
+    1
+   ],
+   "dec": [
+    7
+   ],
+   "aberto": [
+    1
+   ],
+   "penpot": "^T1[012]|Encerrar realização"
+  },
+  "oficinas/retirada": {
+   "nome": "Retirada no totem durante a oficina",
+   "hu": [],
+   "t": [
+    "T01",
+    "T13"
+   ],
+   "tab": [
+    "tentativa_bloqueada"
+   ],
+   "issue": [
+    1
+   ],
+   "dec": [
+    5
+   ],
+   "aberto": [
+    5,
+    8
+   ],
+   "penpot": "^T01|^T13"
+  },
+  "painel/alertas": {
+   "nome": "Dashboard e alertas de estoque",
+   "hu": [],
+   "t": [
+    "T14"
+   ],
+   "tab": [],
+   "issue": [
+    1,
+    4
+   ],
+   "dec": [],
+   "aberto": [
+    2
+   ],
+   "penpot": "^T14|^Dashboard"
+  },
+  "painel/relatorios": {
+   "nome": "Relatórios",
+   "hu": [],
+   "t": [
+    "T50",
+    "T51",
+    "T52",
+    "T53"
+   ],
+   "tab": [],
+   "issue": [
+    1
+   ],
+   "dec": [],
+   "aberto": [],
+   "penpot": "^T5[0123]"
+  }
+ },
+ "dominios": {
+  "acesso": "ACE",
+  "cadastros": "CAD",
+  "estoque": "EST",
+  "oficinas": "OFI",
+  "painel": "PAI"
+ },
+ "secoes_hub": [
+  "O que faz",
+  "Regras",
+  "Valores",
+  "Dados",
+  "Telas",
+  "Em aberto",
+  "Checklist de mudança",
+  "Relacionados"
+ ],
+ "secoes_dominio": [
+  "Comece aqui",
+  "Funcionalidades",
+  "Como funciona"
+ ],
+ "fluxos": {
+  "oficina-com-turma": "F1 — da agenda à retirada no totem e ao encerramento",
+  "entrada-reposicao": "F3 — material chega, entrada, lote e saldo",
+  "estoque-baixo": "F3a — do alerta à reposição",
+  "transferencia": "Transferência entre locais, avulsa e em massa",
+  "importacao-planilhas": "Carga inicial: envio, validação, pendências, confirmação",
+  "login": "Entrar, errar a senha, recuperar o acesso, usuário inativo",
+  "inventario": "F4 — conferência periódica e ajuste"
+ },
+ "secoes_fluxo": [
+  "Passos",
+  "Em aberto",
+  "Diagrama"
+ ],
+ "secoes_index": [
+  "Que documento abrir",
+  "Funcionalidades",
+  "Dentro de uma pasta",
+  "Exemplo",
+  "Outras notas",
+  "Regras básicas"
+ ],
+ "secoes_trabalho": [
+  "Qual fonte vale mais",
+  "Quem decide",
+  "Como fazer uma mudança",
+  "Docs a atualizar",
+  "Definição de pronto"
+ ]
+}

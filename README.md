@@ -66,7 +66,7 @@ O escopo é incremental: as funcionalidades são detalhadas nas issues e evoluem
 | Versionamento | **Git e GitHub** |
 | Planejamento e acompanhamento | **GitHub Issues e GitHub Projects** |
 
-A arquitetura modular busca organizar o código em partes coesas e facilitar o aprendizado, a colaboração e a evolução da aplicação. Saiba mais em [Arquitetura](docs/ARQUITETURA.md).
+A arquitetura modular busca organizar o código em partes coesas e facilitar o aprendizado, a colaboração e a evolução da aplicação. Saiba mais em [Arquitetura](docs/arquitetura.md).
 
 ## 🗂️ Como organizamos o trabalho
 
@@ -116,7 +116,7 @@ Backlog → Ready → In Progress → Review → Done
 
 O time tem **liberdade para utilizar Figma, Penpot ou outra ferramenta**. O essencial é produzir artefatos compartilháveis e acessíveis à equipe.
 
-O fluxo de trabalho inclui entender jornadas de usuários, elaborar wireframes, desenhar telas, apresentar protótipos e evoluir a solução com feedback. Há também uma [referência sobre padrões visuais e componentes](docs/DESIGN-SYSTEM.md).
+O fluxo de trabalho inclui entender jornadas de usuários, elaborar wireframes, desenhar telas, apresentar protótipos e evoluir a solução com feedback. Há também uma [referência sobre padrões visuais e componentes](docs/design-system.md).
 
 ## 📚 Documentação e links
 

@@ -1,0 +1,87 @@
+@startuml
+!theme plain
+skinparam shadowing false
+skinparam defaultFontName Inter
+skinparam classAttributeIconSize 0
+hide circle
+hide methods
+skinparam nodesep 40
+skinparam ranksep 60
+title SesiLab · Estoque: conferência e tentativas bloqueadas
+
+entity "agendamento" as agendamento #FFFFFF;line.dashed {
+  * id : bigint <<PK>>
+}
+entity "movimentacao" as movimentacao #FFFFFF;line.dashed {
+  * id : bigint <<PK>>
+}
+entity "local" as local #FFFFFF;line.dashed {
+  * id : bigint <<PK>>
+}
+entity "**inventario_item**" as inventario_item <<Inventário>> #DCFCE7 {
+  * id : bigint <<PK>>
+  --
+  * inventario_id : bigint <<FK>>
+  * item_id : bigint <<FK>>
+  lote_id : bigint <<FK>>
+  * quantidade_sistema : decimal
+  quantidade_contada : decimal
+  movimentacao_id : bigint <<FK>> <<UK>>
+}
+note bottom of inventario_item
+  Item + lote uma vez por conferência.
+end note
+entity "lote" as lote #FFFFFF;line.dashed {
+  * id : bigint <<PK>>
+}
+entity "item" as item #FFFFFF;line.dashed {
+  * id : bigint <<PK>>
+}
+entity "**inventario**" as inventario <<Inventário>> #DCFCE7 {
+  * id : bigint <<PK>>
+  --
+  * local_id : bigint <<FK>>
+  * status : enum
+  <color:#64748B><size:11>     EM_ANDAMENTO, CONCLUIDO
+  * feito_por_id : bigint <<FK>>
+  * iniciado_em : timestamp
+  concluido_em : timestamp
+}
+note bottom of inventario
+  Um EM_ANDAMENTO por local.
+  Último inventário do item =
+  maior concluido_em em que ele foi contado.
+end note
+entity "**tentativa_bloqueada**" as tentativa_bloqueada <<T01 T13 T53>> #DCFCE7 {
+  * id : bigint <<PK>>
+  --
+  * agendamento_id : bigint <<FK>>
+  * item_id : bigint <<FK>>
+  * local_id : bigint <<FK>>
+  * totem_id : bigint <<FK>>
+  * quantidade_solicitada : decimal
+  * saldo_no_momento : decimal
+  * registrada_em : timestamp
+}
+entity "totem" as totem #FFFFFF;line.dashed {
+  * id : bigint <<PK>>
+}
+
+agendamento ||--o{ tentativa_bloqueada
+movimentacao |o--o| inventario_item
+local ||--o{ inventario
+local ||--o{ tentativa_bloqueada
+lote |o--o{ inventario_item
+item ||--o{ inventario_item
+item ||--o{ tentativa_bloqueada
+inventario ||--o{ inventario_item
+totem ||--o{ tentativa_bloqueada
+
+legend bottom left
+  * = obrigatório · PK = chave primária · FK = chave estrangeira · UK = único
+  <<T21>> = telas do Penpot de onde a tabela saiu
+  Borda tracejada = tabela de outro diagrama, repetida aqui só como referência
+  As FKs para usuario aparecem só como coluna, sem linha
+  Notas = regras. (código) = garantida pelo Java; as outras, por banco-de-dados.sql
+endlegend
+@enduml
