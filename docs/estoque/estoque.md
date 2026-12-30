@@ -24,7 +24,7 @@ dominio: estoque
 | Funcionalidade | Em uma frase |
 |---|---|
 | [Itens](itens/itens.md) | Catálogo único de consumíveis e patrimônio, em que cada item existe uma vez: o consumível tem saldo por local e o patrimônio é controlado peça a peça. |
-| [Entrada](entrada/entrada.md) | Registra a chegada de material em um local (T30): quantidade e validade opcional para consumível, quantidade de peças para patrimônio. |
+| [Entrada](entrada/entrada.md) | Registra a chegada de material em um local (T30): quantidade e validade (campo opcional na tela) para consumível, quantidade de peças para patrimônio. |
 | [Transferência](transferencia/transferencia.md) | Tira o material da origem e põe no destino na mesma operação (T31). |
 | [Ajuste e baixa](ajuste-baixa/ajuste-baixa.md) | Corrige o saldo pela contagem ou tira material do estoque, sempre com motivo e autor (T32). |
 | [Histórico](historico/historico.md) | Consulta as movimentações com filtros e detalhe; nada é editado nem apagado (T34). |
@@ -35,6 +35,6 @@ dominio: estoque
 
 O [catálogo](itens/itens.md) é a base. O item não tem saldo próprio no cadastro. O saldo de consumível fica por item, local e lote. O patrimônio não usa saldo: cada peça é registrada em `bem_patrimonial`, com seu local (o banco é uma proposta em revisão). O tipo do item (Consumível ou Patrimônio) decide quais movimentações ele aceita e se aparece no [totem](../oficinas/retirada/retirada.md): consumível aparece, patrimônio não. [Unidades e categorias](../cadastros/unidades-categorias/unidades-categorias.md) e [locais](../cadastros/locais/locais.md) vêm dos cadastros.
 
-A [entrada](entrada/entrada.md) cria saldo e lotes de consumível ou registra peças de patrimônio, e a [importação](importacao/importacao.md) faz a carga inicial. A [transferência](transferencia/transferencia.md) muda o material de lugar. O [ajuste](ajuste-baixa/ajuste-baixa.md) aumenta ou diminui o saldo, e a baixa só diminui o estoque. No [inventário](inventario/inventario.md), as diferenças da contagem viram ajustes. O [histórico](historico/historico.md) reúne as movimentações gravadas, e a correção de um registro é feita por estorno.
+A [entrada](entrada/entrada.md) cria saldo e lotes de consumível ou registra peças de patrimônio, e a [importação](importacao/importacao.md) faz a carga inicial. A [transferência](transferencia/transferencia.md) muda o material de lugar. O [ajuste](ajuste-baixa/ajuste-baixa.md) aumenta ou diminui o saldo, e a baixa só diminui o estoque. No [inventário](inventario/inventario.md), as diferenças da contagem viram ajustes. O [histórico](historico/historico.md) reúne as movimentações gravadas, e a correção de um registro é feita por estorno. Para baixar saldo no código, e detectar saldo insuficiente, siga [RN-EST-ENTRADA-18](entrada/entrada.md#rn-est-entrada-18).
 
 Quem opera o dia a dia é o Controlador de estoque; o Administrador também pode. Na importação, o Administrador envia os arquivos e confirma o lote, e o Controlador corrige as pendências. Para ver o caminho de ponta a ponta, consulte os fluxos de [entrada e reposição](../fluxos/entrada-reposicao.md), [transferência](../fluxos/transferencia.md), [importação de planilhas](../fluxos/importacao-planilhas.md) e [inventário](../fluxos/inventario.md). As telas estão no [índice de telas](../telas/index.md).

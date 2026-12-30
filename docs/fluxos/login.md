@@ -25,7 +25,7 @@ Vale para Administrador e Controlador de estoque. A turma não tem login e usa o
 | 10 | **Link já usado ou com mais de 24 h:** aparece "Link inválido ou expirado". A pessoa pode acionar "Solicitar novo link" ou "Voltar para o login". | [`00 · Recuperar acesso · Link expirado`](../telas/index.md) | [RN-ACE-LOGIN-14](../acesso/login/login.md#rn-ace-login-14) |
 | 11 | **Sair:** a opção "Sair" encerra a sessão e volta para o login. | [`00 · Login`](../telas/index.md) | [RN-ACE-LOGIN-07](../acesso/login/login.md#rn-ace-login-07) |
 
-A [HU01](../HISTORIA-DE-USUARIO.md#hu01--login) não fala em recuperação de acesso. As telas atuais mostram esse fluxo.
+A [HU01](../historia-de-usuario.md#hu01--login) não fala em recuperação de acesso. As telas atuais mostram esse fluxo.
 
 ## Em aberto
 
@@ -33,8 +33,8 @@ A [HU01](../HISTORIA-DE-USUARIO.md#hu01--login) não fala em recuperação de ac
 - **Canal seguro:** as telas dizem que o link chega por um canal combinado com o administrador, mas as fontes lidas não dizem qual é. Pergunte ao time na issue.
 - **Sessão e tentativas:** não há tempo de expiração da sessão nem limite de tentativas definidos. Pergunte ao time na issue.
 - **Segurança do login:** a [#26](https://github.com/SouJavaBrasilia/SesiLab/issues/26) levanta salt no banco, ataque via HTML/JS e, como bônus, OAuth2 com PKCE. Não há decisão. Pergunte ao time na issue.
-- **Perfil "Usuário":** a [reunião](../Resumo%20da%20reuni%C3%A3o%20%E2%80%93%20Projeto%20SESILAB.md#2-perfis-de-acesso) cita quem consulta e retira. A premissa P2 da issue #1 prevê só dois logins. Não há tela ([DECISOES §3](../DECISOES.md#3-em-aberto-não-inventar)). Pergunte ao time na issue.
-- **Retirada por QR Code:** a autenticação nesse fluxo ainda precisa ser validada ([reunião](../Resumo%20da%20reuni%C3%A3o%20%E2%80%93%20Projeto%20SESILAB.md#retirada-por-qr-code)). Pergunte ao time na issue.
+- **Perfil "Usuário":** a [reunião](../resumo-da-reuniao-projeto-sesilab.md#2-perfis-de-acesso) cita quem consulta e retira. A premissa P2 da issue #1 prevê só dois logins. Não há tela ([DECISOES §3](../decisoes.md#3-em-aberto-não-inventar)). Pergunte ao time na issue.
+- **Retirada por QR Code:** a autenticação nesse fluxo ainda precisa ser validada ([reunião](../resumo-da-reuniao-projeto-sesilab.md#retirada-por-qr-code)). Pergunte ao time na issue.
 
 ## Diagrama
 

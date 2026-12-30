@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Confere se as decisões de docs/DECISOES.md continuam valendo.
+"""Confere se as decisões de docs/decisoes.md continuam valendo.
 
   python3 scripts/verificar_decisoes.py              banco de dados e documentos
   python3 scripts/verificar_decisoes.py web.penpot   também as telas (arquivo exportado do Penpot)
@@ -13,7 +13,7 @@ import zipfile
 from pathlib import Path
 
 DOCS = Path(__file__).resolve().parent.parent / "docs"
-SQL = DOCS / "2026-12-23-review-bruno" / "banco-de-dados.sql"
+SQL = DOCS / "banco" / "banco-de-dados.sql"
 falhas = []
 
 
@@ -46,8 +46,8 @@ def banco():
 
 
 def documentos():
-    historias = (DOCS / "HISTORIA-DE-USUARIO.md").read_text(encoding="utf-8")
-    confere("geral", "documentos: as histórias avisam que há decisões mais novas", "DECISOES.md" in historias[:1500])
+    historias = (DOCS / "historia-de-usuario.md").read_text(encoding="utf-8")
+    confere("geral", "documentos: as histórias avisam que há decisões mais novas", "decisoes.md" in historias[:1500])
     hu13 = historias.split("## HU13", 1)[1].split("\n## HU14", 1)[0]
     confere("#17", "documentos: a HU13 está marcada como substituída", "#17" in hu13[:600])
 
@@ -132,5 +132,5 @@ if __name__ == "__main__":
         penpot(sys.argv[1])
     else:
         print("\nTelas não conferidas: passe o arquivo exportado do Penpot.")
-    print(f"\n{len(falhas)} decisão(ões) desfeita(s). Veja docs/DECISOES.md." if falhas else "\nTodas as decisões conferidas continuam valendo.")
+    print(f"\n{len(falhas)} decisão(ões) desfeita(s). Veja docs/decisoes.md." if falhas else "\nTodas as decisões conferidas continuam valendo.")
     sys.exit(1 if falhas else 0)

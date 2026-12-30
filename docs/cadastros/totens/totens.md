@@ -19,17 +19,17 @@ O Administrador cadastra os totens e vincula cada um a um ambiente (HU16, T63). 
 
 | Id | Regra | Fonte |
 |---|---|---|
-| <a id="rn-cad-totens-01"></a>RN-CAD-TOTENS-01 | Só o Administrador cadastra, edita e inativa totens. | [HU16](../../HISTORIA-DE-USUARIO.md#hu16--cadastro-de-totens) «Só o Administrador cadastra, edita e inativa totens.» |
+| <a id="rn-cad-totens-01"></a>RN-CAD-TOTENS-01 | Só o Administrador cadastra, edita e inativa totens. | [HU16](../../historia-de-usuario.md#hu16--cadastro-de-totens) «Só o Administrador cadastra, edita e inativa totens.» |
 | <a id="rn-cad-totens-02"></a>RN-CAD-TOTENS-02 | O nome do totem é obrigatório e único. Nome repetido é recusado. | [Penpot T63](../../telas/index.md#t63) «Já existe um totem com este nome.» |
-| <a id="rn-cad-totens-03"></a>RN-CAD-TOTENS-03 | O cadastro tem nome (obrigatório e único), ambiente (obrigatório) e situação (ativo ou inativo). Só ambientes internos aparecem; depósito não recebe totem. | [HU16](../../HISTORIA-DE-USUARIO.md#hu16--cadastro-de-totens) «Campos: nome/identificação do totem (obrigatório e único), ambiente (obrigatório, só ambientes internos) e situação (ativo/inativo).» |
+| <a id="rn-cad-totens-03"></a>RN-CAD-TOTENS-03 | O cadastro tem nome (obrigatório e único), ambiente (obrigatório) e situação (ativo ou inativo). Só ambientes internos aparecem; depósito não recebe totem. | [HU16](../../historia-de-usuario.md#hu16--cadastro-de-totens) «Campos: nome/identificação do totem (obrigatório e único), ambiente (obrigatório, só ambientes internos) e situação (ativo/inativo).» |
 | <a id="rn-cad-totens-04"></a>RN-CAD-TOTENS-04 | Cada totem atende um ambiente. Um ambiente pode ter vários totens. | [Penpot T63](../../telas/index.md#t63) «Cada totem atende um ambiente.» |
-| <a id="rn-cad-totens-05"></a>RN-CAD-TOTENS-05 | Totem inativo não funciona. | [HU16](../../HISTORIA-DE-USUARIO.md#hu16--cadastro-de-totens) «Totem inativo não funciona.» |
+| <a id="rn-cad-totens-05"></a>RN-CAD-TOTENS-05 | Totem inativo não funciona. | [HU16](../../historia-de-usuario.md#hu16--cadastro-de-totens) «Totem inativo não funciona.» |
 | <a id="rn-cad-totens-06"></a>RN-CAD-TOTENS-06 | Inativar desliga o formulário de retirada naquele totem. O histórico é mantido. | [Penpot T63](../../telas/index.md#t63) «As retiradas já feitas continuam no histórico.» |
 | <a id="rn-cad-totens-07"></a>RN-CAD-TOTENS-07 | Trocar o ambiente de um totem encerra o formulário aberto nele. | [Penpot T63](../../telas/index.md#t63) «Trocar o ambiente encerra o formulário aberto neste totem.» |
 | <a id="rn-cad-totens-08"></a>RN-CAD-TOTENS-08 | Depois do cadastro, a tela mostra um código de pareamento para ligar o totem. O código vale 15 minutos. | [Penpot T63](../../telas/index.md#t63) «O código vale por 15 minutos.» |
 | <a id="rn-cad-totens-09"></a>RN-CAD-TOTENS-09 | O formulário só abre quando há oficina liberada no ambiente do totem. | [Penpot T63](../../telas/index.md#t63) «O formulário só abre quando houver uma oficina liberada no ambiente do totem.» |
 | <a id="rn-cad-totens-10"></a>RN-CAD-TOTENS-10 | O formulário lista só itens do ambiente da oficina (P12). | [#1](https://github.com/SouJavaBrasilia/SesiLab/issues/1) «O formulário mostra apenas itens consumíveis com saldo em locais do ambiente» |
-| <a id="rn-cad-totens-11"></a>RN-CAD-TOTENS-11 | Na retirada pelo totem, o usuário da movimentação é quem liberou o formulário (P6). | [Decisões §2](../../DECISOES.md#2-decidido-não-desfazer) «Na retirada do totem, é **quem liberou o formulário**.» |
+| <a id="rn-cad-totens-11"></a>RN-CAD-TOTENS-11 | Na retirada pelo totem, o usuário da movimentação é quem liberou o formulário (P6). | [Decisões §2](../../decisoes.md#2-decidido-não-desfazer) «Na retirada do totem, é **quem liberou o formulário**.» |
 
 O que mudou: a issue #1 chamava a tela de "T63 Dispositivos"; hoje ela é "Totens". A HU16 dizia "protótipo pendente"; as telas já existem.
 
@@ -48,7 +48,7 @@ A HU16 também pede responsividade e acessibilidade.
 
 ## Dados
 
-Tabela `totem`, do [SQL da revisão](../../2026-12-23-review-bruno/banco-de-dados.sql). É uma proposta em revisão.
+Tabela `totem`, do [SQL da revisão](../../banco/banco-de-dados.sql). É uma proposta em revisão.
 
 | Coluna | O que guarda | Aceita vazio? |
 |---|---|---|
@@ -81,7 +81,7 @@ O SQL proposto só exige que o ambiente exista. Ele não verifica o tipo do ambi
 - **Reativar totem:** a HU16 cita a situação ativo/inativo, mas a lista só mostra "Editar" e "Inativar" (Penpot T63). Pergunte ao time na issue.
 - **Conexão:** nenhuma fonte diz depois de quanto tempo o totem deixa de aparecer como "Online". Pergunte ao time na issue.
 - **Celular dos participantes:** a [#1](https://github.com/SouJavaBrasilia/SesiLab/issues/1) sugere, como alternativa ao totem, um link ou QR temporário do agendamento. Não há tela. Pergunte ao time na issue.
-- **Retirada por QR Code:** citada na reunião de 10/12, segue sem tela ([Decisões §3](../../DECISOES.md#3-em-aberto-não-inventar)). Pergunte ao time na issue.
+- **Retirada por QR Code:** citada na reunião de 10/12, segue sem tela ([Decisões §3](../../decisoes.md#3-em-aberto-não-inventar)). Pergunte ao time na issue.
 
 ## Checklist de mudança
 
@@ -97,13 +97,13 @@ O SQL proposto só exige que o ambiente exista. Ele não verifica o tipo do ambi
 ## Relacionados
 
 - [Cadastros](../cadastros.md): domínio desta funcionalidade.
-- [HU04: ambientes](../../HISTORIA-DE-USUARIO.md#hu04--cadastro-de-ambientes): o totem é vinculado a um ambiente.
-- [HU21: agendamento de oficina](../../HISTORIA-DE-USUARIO.md#hu21--cadastro-de-agendamento-de-oficina): a oficina do ambiente é o que o formulário atende.
+- [HU04: ambientes](../../historia-de-usuario.md#hu04--cadastro-de-ambientes): o totem é vinculado a um ambiente.
+- [HU21: agendamento de oficina](../../historia-de-usuario.md#hu21--cadastro-de-agendamento-de-oficina): a oficina do ambiente é o que o formulário atende.
 - [Issue #1](https://github.com/SouJavaBrasilia/SesiLab/issues/1): formulário de retirada (T01), liberação (T12) e fluxo F1.
 
 ### Entrada de material (T30): não são regras do totem
 
-Estes critérios aparecem nas [histórias de usuário](../../HISTORIA-DE-USUARIO.md), na entrada de material. Quem faz a entrada é o Controlador de estoque ou o Administrador. Não valem para o cadastro de totens.
+Estes critérios aparecem nas [histórias de usuário](../../historia-de-usuario.md), na entrada de material. Quem faz a entrada é o Controlador de estoque ou o Administrador. Não valem para o cadastro de totens.
 
 | Critério da entrada | Trecho da fonte |
 |---|---|

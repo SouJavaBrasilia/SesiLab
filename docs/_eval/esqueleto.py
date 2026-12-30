@@ -37,6 +37,6 @@ for f in FONTES:
     t = ler(DOCS / f)
     ok = ancoras(t)
     for x in re.findall(r"^#{2,3} (.+)$", t, re.M):
-        if slug(x) in ok and (f != "HISTORIA-DE-USUARIO.md" or x.startswith("HU")):
+        if slug(x) in ok and (f != "historia-de-usuario.md" or x.startswith("HU")):
             linhas.append(f"- {x} → `{urllib.parse.quote(f)}#{slug(x)}`")
 (AQUI / "ancoras.md").write_text("\n".join(linhas) + "\n", encoding="utf-8")

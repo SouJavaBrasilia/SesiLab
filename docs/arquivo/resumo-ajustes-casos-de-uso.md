@@ -1,9 +1,9 @@
 # Resumo dos ajustes de casos de uso — protótipo SesiLab (Penpot)
 
-> **Relatório antigo, só como histórico. Não é requisito.** Parte do que está aqui foi desfeita depois (por exemplo, as telas de Caixas de oficina, pela #17). Antes de mudar algo, leia [DECISOES.md](../DECISOES.md).
+> **Relatório antigo, só como histórico. Não é requisito.** Parte do que está aqui foi desfeita depois (por exemplo, as telas de Caixas de oficina, pela #17). Antes de mudar algo, leia [decisoes.md](../decisoes.md).
 
 Data: 26/11/2026 · Arquivo: cópia do protótipo no Penpot, página "Telas"
-Base: relatório de avaliação de casos de uso (report-use-cases.md). Detalhes no log `docs/2026-12-23-review-bruno/use-case-fixes-A.md` e `docs/2026-12-23-review-bruno/use-case-fixes-B.md`.
+Base: relatório de avaliação de casos de uso (report-use-cases.md). Detalhes no log `docs/arquivo/use-case-fixes-a.md` e `docs/arquivo/use-case-fixes-b.md`.
 
 ## Visão geral
 

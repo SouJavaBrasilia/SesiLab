@@ -10,18 +10,19 @@ Ache a frase mais parecida com o seu pedido. Abra o primeiro documento e siga pa
 
 | O pedido diz… | Abra primeiro | Depois |
 | --- | --- | --- |
-| "sou novo no projeto" | [Reunião de 13/10/2026](REUNIAO-2026-10-13.md#nosso-propósito) → `Nosso propósito` | [ARQUITETURA.md](ARQUITETURA.md#visão-geral) e [glossario.md](glossario.md) |
-| "vou fazer uma mudança, por onde começo?" | [fluxo-de-trabalho.md](fluxo-de-trabalho.md) | [DECISOES.md §4](DECISOES.md#4-antes-de-mudar-qualquer-coisa) |
+| "sou novo no projeto" | [Reunião de 13/10/2026](reuniao-2026-10-13.md#nosso-propósito) → `Nosso propósito` | [arquitetura.md](arquitetura.md#visão-geral) e [glossario.md](glossario.md) |
+| "vou fazer uma mudança, por onde começo?" | [fluxo-de-trabalho.md](fluxo-de-trabalho.md) | [decisoes.md §4](decisoes.md#4-antes-de-mudar-qualquer-coisa) |
 | "o que é totem / patrimônio / lote" | [glossario.md](glossario.md) | [Totens](cadastros/totens/totens.md), [Itens](estoque/itens/itens.md) ou [Entrada](estoque/entrada/entrada.md) → `## O que faz` |
 | "o que acontece quando…" | [fluxos/index.md](fluxos/index.md) | `## Regras` do hub, na lista de [Funcionalidades](#funcionalidades) |
-| "qual é a história ou o caso de uso?" | [casos-de-uso.md](casos-de-uso.md) | [HISTORIA-DE-USUARIO.md](HISTORIA-DE-USUARIO.md), conferindo [qual fonte vale mais](DECISOES.md#1-qual-fonte-vale-mais) |
-| "as fontes discordam" | [DECISOES.md §1](DECISOES.md#1-qual-fonte-vale-mais) | [DECISOES.md §2](DECISOES.md#2-decidido-não-desfazer) → o que já está decidido |
-| "ninguém decidiu isso" | [DECISOES.md §3](DECISOES.md#3-em-aberto-não-inventar) | `## Em aberto` do hub; pergunte ao time na issue |
-| "o Penpot está diferente da regra" | [DECISOES.md §1](DECISOES.md#1-qual-fonte-vale-mais) | Se a tela contrariar DECISOES.md, registre em `## Em aberto` do hub |
+| "qual é a história ou o caso de uso?" | [casos-de-uso.md](casos-de-uso.md) | [historia-de-usuario.md](historia-de-usuario.md), conferindo [qual fonte vale mais](decisoes.md#1-qual-fonte-vale-mais) |
+| "que regra essa issue traz?", "ainda vale o que está na #13?" | [issues.md](issues.md) | O hub da coluna "Onde está na wiki" → `## Regras` |
+| "as fontes discordam" | [decisoes.md §1](decisoes.md#1-qual-fonte-vale-mais) | [decisoes.md §2](decisoes.md#2-decidido-não-desfazer) → o que já está decidido |
+| "ninguém decidiu isso" | [decisoes.md §3](decisoes.md#3-em-aberto-não-inventar) | `## Em aberto` do hub; pergunte ao time na issue |
+| "o Penpot está diferente da regra" | [decisoes.md §1](decisoes.md#1-qual-fonte-vale-mais) | Se a tela contrariar decisoes.md, registre em `## Em aberto` do hub |
 | "essa tela existe?" | [telas/index.md](telas/index.md) | `## Telas` do hub, na lista de [Funcionalidades](#funcionalidades) |
-| "quero criar uma tela nova" | [DESIGN-SYSTEM.md](DESIGN-SYSTEM.md#fluxo-de-prototipação) → `Fluxo de prototipação` | [design-system-penpot.md](2026-12-23-review-bruno/design-system-penpot.md) |
-| "qual tabela guarda…" | [banco-de-dados.md](banco-de-dados.md) (proposta em revisão) | `## Dados` do hub e [banco-de-dados-campos.md](2026-12-23-review-bruno/banco-de-dados-campos.md) |
-| "mudar um campo do cadastro de item" | [Itens](estoque/itens/itens.md) → `## Dados` e `## Telas` | [banco-de-dados-campos.md](2026-12-23-review-bruno/banco-de-dados-campos.md) e `## Checklist de mudança` do hub |
+| "quero criar uma tela nova" | [design-system.md](design-system.md#fluxo-de-prototipação) → `Fluxo de prototipação` | [design-system-penpot.md](penpot/design-system-penpot.md) |
+| "qual tabela guarda…" | [banco-de-dados.md](banco-de-dados.md) (proposta em revisão) | `## Dados` do hub e [banco-de-dados-campos.md](banco/banco-de-dados-campos.md) |
+| "mudar um campo do cadastro de item" | [Itens](estoque/itens/itens.md) → `## Dados` e `## Telas` | [banco-de-dados-campos.md](banco/banco-de-dados-campos.md) e `## Checklist de mudança` do hub |
 | "o saldo está errado" | [Ajuste e baixa](estoque/ajuste-baixa/ajuste-baixa.md) → `## Regras` | [Histórico](estoque/historico/historico.md) e [Inventário](estoque/inventario/inventario.md) → `## Regras` |
 | "quem fez essa movimentação?" | [Histórico](estoque/historico/historico.md) → `## Telas` | [Auditoria](acesso/auditoria/auditoria.md) → `## Regras` |
 | "o totem não deixa retirar" | [Retirada](oficinas/retirada/retirada.md) → `## Regras` | [Totens](cadastros/totens/totens.md) e [Agenda](oficinas/agenda/agenda.md) → `## Regras` |
@@ -92,20 +93,21 @@ A tarefa é mudar algo na transferência de material entre locais.
 
 | Nota | O que é |
 | --- | --- |
-| [Resumo da reunião de 10/12/2026](Resumo%20da%20reuni%C3%A3o%20%E2%80%93%20Projeto%20SESILAB.md) | Requisitos e pendências discutidos com o SESILAB |
-| [Reunião de 13/10/2026](REUNIAO-2026-10-13.md) | Propósito, alinhamentos e como participar |
-| [banco-de-dados.sql](2026-12-23-review-bruno/banco-de-dados.sql) | Banco proposto na revisão de 23/12 |
-| [banco-de-dados-campos.md](2026-12-23-review-bruno/banco-de-dados-campos.md) | Que campo de cada tela vai para cada coluna |
-| [auditoria-penpot.md](2026-12-23-review-bruno/auditoria-penpot.md) | Revisão do protótipo; para o estado atual, leia "Situação em 23/12/2026" |
-| [design-system-penpot.md](2026-12-23-review-bruno/design-system-penpot.md) | Design system do protótipo no Penpot |
+| [issues.md](issues.md) | As regras de negócio que o time registrou nas issues: o que vale, o que mudou e onde está na wiki |
+| [Resumo da reunião de 10/12/2026](resumo-da-reuniao-projeto-sesilab.md) | Requisitos e pendências discutidos com o SESILAB |
+| [Reunião de 13/10/2026](reuniao-2026-10-13.md) | Propósito, alinhamentos e como participar |
+| [banco-de-dados.sql](banco/banco-de-dados.sql) | Banco proposto na revisão de 23/12 |
+| [banco-de-dados-campos.md](banco/banco-de-dados-campos.md) | Que campo de cada tela vai para cada coluna |
+| [auditoria-penpot.md](penpot/auditoria-penpot.md) | Revisão do protótipo; para o estado atual, leia "Situação em 23/12/2026" |
+| [design-system-penpot.md](penpot/design-system-penpot.md) | Design system do protótipo no Penpot |
 
 ## Regras básicas
 
-- [DECISOES.md](DECISOES.md) ganha de tudo. A seção 2 é o decidido e a seção 3 é o que está em aberto.
+- [decisoes.md](decisoes.md) ganha de tudo. A seção 2 é o decidido e a seção 3 é o que está em aberto.
 - Depois dele vale a revisão de 23/12/2026, mais atual que o resto de `docs/`.
 - Para o que a tela mostra, vale o protótipo do Penpot lido em 29/12/2026. Pessoas e quantidades nas telas são exemplos.
 - Se a tela ou o banco disser algo diferente de uma história, vale a tela ou o banco.
-- Se a tela contrariar DECISOES.md, não escolha: registre como questão em aberto.
+- Se a tela contrariar decisoes.md, não escolha: registre como questão em aberto.
 - Não invente regra, campo, tela, prazo ou número. Sem fonte, a questão fica em aberto.
 - O banco é uma proposta em revisão. Não existe código da aplicação.
 - Na pasta da revisão, arquivos marcados como "Relatório antigo, só como histórico" não são fonte.

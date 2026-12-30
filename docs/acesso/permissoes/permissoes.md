@@ -20,16 +20,16 @@ Define o que cada perfil logado vê no menu e pode abrir (HU03). Os perfis com t
 | Id | Regra | Fonte |
 |---|---|---|
 | <a id="rn-ace-permissoes-01"></a>RN-ACE-PERMISSOES-01 | Há login só para Administrador e Controlador de estoque. A turma não é perfil de acesso, é um cadastro. O perfil "Usuário" está em aberto. | [#1 P2](https://github.com/SouJavaBrasilia/SesiLab/issues/1) «Login só para Admin e Controlador de estoque» |
-| <a id="rn-ace-permissoes-02"></a>RN-ACE-PERMISSOES-02 | O Administrador faz tudo o que o Controlador faz e também a administração. | [HU03](../../HISTORIA-DE-USUARIO.md#hu03--permissões-por-perfil) «O Administrador faz tudo o que o Controlador faz» |
-| <a id="rn-ace-permissoes-03"></a>RN-ACE-PERMISSOES-03 | Somente o Administrador acessa: usuários, cadastros auxiliares (ambientes, tipos de local, categorias, ícones e unidades) e totens. | [HU03](../../HISTORIA-DE-USUARIO.md#hu03--permissões-por-perfil) «cadastros auxiliares (ambientes, tipos de local, categorias de local, ícones e unidades»; [#1 §5](https://github.com/SouJavaBrasilia/SesiLab/issues/1) «categorias, unidades, ícones), dispositivos, importação das planilhas, auditoria» |
-| <a id="rn-ace-permissoes-04"></a>RN-ACE-PERMISSOES-04 | Administrador e Controlador acessam: locais e mapa, catálogo de itens (consumível e patrimônio), turmas, oficinas, entrada, transferência, ajuste/baixa e histórico. | [HU03](../../HISTORIA-DE-USUARIO.md#hu03--permissões-por-perfil) «entrada, transferência, ajuste/baixa e histórico»; [Penpot HU03](../../telas/index.md) «Operação: visão geral, locais e mapa, catálogo de itens, turmas, oficinas e agenda.» |
-| <a id="rn-ace-permissoes-05"></a>RN-ACE-PERMISSOES-05 | Na importação das planilhas, o Controlador corrige as pendências em Operação › Catálogo de itens › Pendências da importação, sem o menu Importação. Só o Administrador envia e confirma o lote. | [DECISOES §2](../../DECISOES.md#2-decidido-não-desfazer) «O Administrador envia e confirma o lote»; [Penpot T62](../../telas/index.md#t62) «Operação › Catálogo de itens › Pendências da importação» |
-| <a id="rn-ace-permissoes-06"></a>RN-ACE-PERMISSOES-06 | Uma função fora do perfil não aparece no menu. Ex.: o Controlador não vê Usuários, Cadastros auxiliares nem Totens. | [HU03](../../HISTORIA-DE-USUARIO.md#hu03--permissões-por-perfil) «Uma função fora do perfil não aparece no menu.» |
-| <a id="rn-ace-permissoes-07"></a>RN-ACE-PERMISSOES-07 | O acesso direto a uma função fora do perfil, por endereço, é negado. | [HU03](../../HISTORIA-DE-USUARIO.md#hu03--permissões-por-perfil) «O acesso direto a uma função fora do perfil, por endereço, é negado.» |
+| <a id="rn-ace-permissoes-02"></a>RN-ACE-PERMISSOES-02 | O Administrador faz tudo o que o Controlador faz e também a administração. | [HU03](../../historia-de-usuario.md#hu03--permissões-por-perfil) «O Administrador faz tudo o que o Controlador faz» |
+| <a id="rn-ace-permissoes-03"></a>RN-ACE-PERMISSOES-03 | Somente o Administrador acessa: usuários, cadastros auxiliares (ambientes, tipos de local, categorias, ícones e unidades) e totens. | [HU03](../../historia-de-usuario.md#hu03--permissões-por-perfil) «cadastros auxiliares (ambientes, tipos de local, categorias de local, ícones e unidades»; [#1 §5](https://github.com/SouJavaBrasilia/SesiLab/issues/1) «categorias, unidades, ícones), dispositivos, importação das planilhas, auditoria» |
+| <a id="rn-ace-permissoes-04"></a>RN-ACE-PERMISSOES-04 | Administrador e Controlador acessam: locais e mapa, catálogo de itens (consumível e patrimônio), turmas, oficinas, entrada, transferência, ajuste/baixa e histórico. | [HU03](../../historia-de-usuario.md#hu03--permissões-por-perfil) «entrada, transferência, ajuste/baixa e histórico»; [Penpot HU03](../../telas/index.md) «Operação: visão geral, locais e mapa, catálogo de itens, turmas, oficinas e agenda.» |
+| <a id="rn-ace-permissoes-05"></a>RN-ACE-PERMISSOES-05 | Na importação das planilhas, o Controlador corrige as pendências em Operação › Catálogo de itens › Pendências da importação, sem o menu Importação. Só o Administrador envia e confirma o lote. | [DECISOES §2](../../decisoes.md#2-decidido-não-desfazer) «O Administrador envia e confirma o lote»; [Penpot T62](../../telas/index.md#t62) «Operação › Catálogo de itens › Pendências da importação» |
+| <a id="rn-ace-permissoes-06"></a>RN-ACE-PERMISSOES-06 | Uma função fora do perfil não aparece no menu. Ex.: o Controlador não vê Usuários, Cadastros auxiliares nem Totens. | [HU03](../../historia-de-usuario.md#hu03--permissões-por-perfil) «Uma função fora do perfil não aparece no menu.» |
+| <a id="rn-ace-permissoes-07"></a>RN-ACE-PERMISSOES-07 | O acesso direto a uma função fora do perfil, por endereço, é negado. | [HU03](../../historia-de-usuario.md#hu03--permissões-por-perfil) «O acesso direto a uma função fora do perfil, por endereço, é negado.» |
 | <a id="rn-ace-permissoes-08"></a>RN-ACE-PERMISSOES-08 | No acesso negado, a tela explica o motivo, orienta falar com um administrador e oferece voltar ao início. | [Penpot HU03](../../telas/index.md) «Seu perfil não tem permissão para abrir esta página.» |
-| <a id="rn-ace-permissoes-09"></a>RN-ACE-PERMISSOES-09 | O cadastro auxiliar de categorias de local é só do Administrador. No cadastro do local, Administrador e Controlador escolhem a categoria. Mudou: a referência da HU03 deixava a categoria do local só com o Administrador. | [HU03](../../HISTORIA-DE-USUARIO.md#hu03--permissões-por-perfil) «cadastros auxiliares (ambientes, tipos de local, categorias de local»; [#15](https://github.com/SouJavaBrasilia/SesiLab/issues/15) «Controlador de estoque ou Administrador»; [Penpot T23](../../telas/index.md#t23) «Perfil: Controlador de estoque» |
-| <a id="rn-ace-permissoes-10"></a>RN-ACE-PERMISSOES-10 | Caixa não tem função própria: é um tipo de local. Patrimônio é um tipo de item do catálogo. Mudou com #17 e #18. | [HU03](../../HISTORIA-DE-USUARIO.md#hu03--permissões-por-perfil) «caixa passou a ser um tipo de local, sem função própria» |
-| <a id="rn-ace-permissoes-11"></a>RN-ACE-PERMISSOES-11 | Responsividade e acessibilidade devem estar contempladas. | [HU03](../../HISTORIA-DE-USUARIO.md#hu03--permissões-por-perfil) «A acessibilidade deve estar contemplada.» |
+| <a id="rn-ace-permissoes-09"></a>RN-ACE-PERMISSOES-09 | O cadastro auxiliar de categorias de local é só do Administrador. No cadastro do local, Administrador e Controlador escolhem a categoria. Mudou: a referência da HU03 deixava a categoria do local só com o Administrador. | [HU03](../../historia-de-usuario.md#hu03--permissões-por-perfil) «cadastros auxiliares (ambientes, tipos de local, categorias de local»; [#15](https://github.com/SouJavaBrasilia/SesiLab/issues/15) «Controlador de estoque ou Administrador»; [Penpot T23](../../telas/index.md#t23) «Perfil: Controlador de estoque» |
+| <a id="rn-ace-permissoes-10"></a>RN-ACE-PERMISSOES-10 | Caixa não tem função própria: é um tipo de local. Patrimônio é um tipo de item do catálogo. Mudou com #17 e #18. | [HU03](../../historia-de-usuario.md#hu03--permissões-por-perfil) «caixa passou a ser um tipo de local, sem função própria» |
+| <a id="rn-ace-permissoes-11"></a>RN-ACE-PERMISSOES-11 | Responsividade e acessibilidade devem estar contempladas. | [HU03](../../historia-de-usuario.md#hu03--permissões-por-perfil) «A acessibilidade deve estar contemplada.» |
 | <a id="rn-ace-permissoes-12"></a>RN-ACE-PERMISSOES-12 | A Auditoria é só do Administrador. Ela se abre em Administração › Usuários › Auditoria. | [#1 §5](https://github.com/SouJavaBrasilia/SesiLab/issues/1) «dispositivos, importação das planilhas, auditoria»; [Penpot T54](../../telas/index.md#t54) «Administração › Usuários › Auditoria» |
 | <a id="rn-ace-permissoes-13"></a>RN-ACE-PERMISSOES-13 | O Controlador tem o Painel de alertas. Ele se abre pela Visão geral. | [#1 §5](https://github.com/SouJavaBrasilia/SesiLab/issues/1) «painel de alertas de estoque»; [Penpot Visão geral](../../telas/index.md) «Operação › Visão geral» |
 | <a id="rn-ace-permissoes-14"></a>RN-ACE-PERMISSOES-14 | A etiqueta do local se abre pelo local, em Locais e mapa. | [#1 T23](https://github.com/SouJavaBrasilia/SesiLab/issues/1) «gerar etiqueta com QR Code»; [Penpot T22](../../telas/index.md#t22) «Etiqueta do local» |
@@ -55,7 +55,16 @@ Define o que cada perfil logado vê no menu e pode abrir (HU03). Os perfis com t
 
 ## Dados
 
-O banco é uma proposta em revisão. As fontes usadas nesta página não trazem o trecho do SQL sobre perfis. Por isso, tabelas e colunas não estão listadas aqui. Consulte [banco-de-dados.sql](../../2026-12-23-review-bruno/banco-de-dados.sql) antes de mudar dados.
+O banco é uma proposta em revisão ([SQL](../../banco/banco-de-dados.sql)). O perfil e a situação da conta ficam na tabela `usuario`. O SQL não tem tabela de permissões por função.
+
+| Coluna de `usuario` | O que guarda | Aceita vazio? |
+|---|---|---|
+| `id` | Identificador, gerado pelo banco | Não |
+| `nome` | Nome do usuário | Não |
+| `login` | Nome para entrar; único | Não |
+| `senha_hash` | Hash da senha | Sim |
+| `perfil` | Perfil: só `ADMINISTRADOR` ou `CONTROLADOR` | Não |
+| `ativo` | Situação da conta: ativa ou não | Não |
 
 ## Telas
 
@@ -67,15 +76,15 @@ O banco é uma proposta em revisão. As fontes usadas nesta página não trazem 
 
 ## Em aberto
 
-- **Perfil "Usuário", que consulta e retira.** Está na [reunião de 10/12](../../Resumo%20da%20reuni%C3%A3o%20%E2%80%93%20Projeto%20SESILAB.md#2-perfis-de-acesso), na [#3](https://github.com/SouJavaBrasilia/SesiLab/issues/3) («Criar menu de usuário comum») e no README. A #1 P2 diz que só há dois logins. Não há tela. Fonte: [DECISOES §3](../../DECISOES.md#3-em-aberto-não-inventar). Pergunte ao time na issue.
+- **Perfil "Usuário", que consulta e retira.** Está na [reunião de 10/12](../../resumo-da-reuniao-projeto-sesilab.md#2-perfis-de-acesso), na [#3](https://github.com/SouJavaBrasilia/SesiLab/issues/3) («Criar menu de usuário comum») e no README. A #1 P2 diz que só há dois logins. Não há tela. Fonte: [DECISOES §3](../../decisoes.md#3-em-aberto-não-inventar). Pergunte ao time na issue.
 
 ## Checklist de mudança
 
 - Telas: conferir `HU03 · Administrador`, `HU03 · Controlador de estoque` e `HU03 · Acesso negado`.
 - Menu e acesso direto: uma função nova precisa de perfil definido, menu coerente e bloqueio por endereço.
 - Entradas fora do menu: conferir Pendências da importação, Auditoria, Painel de alertas, etiqueta do local, inventário e relatórios (T50 a T53).
-- Banco: conferir [banco-de-dados.sql](../../2026-12-23-review-bruno/banco-de-dados.sql) e [banco-de-dados-campos.md](../../2026-12-23-review-bruno/banco-de-dados-campos.md).
-- Regras: conferir [DECISOES.md](../../DECISOES.md) e a [HU03](../../HISTORIA-DE-USUARIO.md#hu03--permissões-por-perfil).
+- Banco: conferir [banco-de-dados.sql](../../banco/banco-de-dados.sql) e [banco-de-dados-campos.md](../../banco/banco-de-dados-campos.md).
+- Regras: conferir [decisoes.md](../../decisoes.md) e a [HU03](../../historia-de-usuario.md#hu03--permissões-por-perfil).
 - Outros hubs: rever os das funções cujo acesso mudou.
 - Responsividade e acessibilidade: conferir nas telas alteradas.
 - Rodar `python3 scripts/verificar_decisoes.py`.
@@ -83,6 +92,6 @@ O banco é uma proposta em revisão. As fontes usadas nesta página não trazem 
 ## Relacionados
 
 - [Domínio acesso](../acesso.md): visão das partes de acesso.
-- [HU01 — Login](../../HISTORIA-DE-USUARIO.md#hu01--login): entrada dos perfis no sistema.
-- [HU02 — Cadastro de usuários](../../HISTORIA-DE-USUARIO.md#hu02--cadastro-de-usuários): função exclusiva do Administrador.
+- [HU01 — Login](../../historia-de-usuario.md#hu01--login): entrada dos perfis no sistema.
+- [HU02 — Cadastro de usuários](../../historia-de-usuario.md#hu02--cadastro-de-usuários): função exclusiva do Administrador.
 - [Issue #3](https://github.com/SouJavaBrasilia/SesiLab/issues/3): protótipo de login e navegação por perfil.

@@ -13,19 +13,19 @@ palavras_chave: [oficina, nova oficina, lista de materiais, material previsto, a
 
 ## O que faz
 
-O Controlador de estoque ou o Administrador cadastra as oficinas ([HU15](../../HISTORIA-DE-USUARIO.md#hu15--cadastro-de-oficinas), [#14](https://github.com/SouJavaBrasilia/SesiLab/issues/14)). Cada oficina tem um ambiente e pode ter uma lista de materiais prevista por realização. A lista serve para avisar quando o material não cobre uma oficina agendada e para planejar a reposição. O comportamento depende do ambiente escolhido, dos itens consumíveis da lista e da unidade de cada item.
+O Controlador de estoque ou o Administrador cadastra as oficinas ([HU15](../../historia-de-usuario.md#hu15--cadastro-de-oficinas), [#14](https://github.com/SouJavaBrasilia/SesiLab/issues/14)). Cada oficina tem um ambiente e pode ter uma lista de materiais prevista por realização. A lista serve para avisar quando o material não cobre uma oficina agendada e para planejar a reposição. O comportamento depende do ambiente escolhido, dos itens consumíveis da lista e da unidade de cada item.
 
 ## Regras
 
 | Id | Regra | Fonte |
 |---|---|---|
-| <a id="rn-ofi-cadastro-01"></a>RN-OFI-CADASTRO-01 | O nome é obrigatório e único. Nome repetido gera mensagem de erro. | [HU15](../../HISTORIA-DE-USUARIO.md#hu15--cadastro-de-oficinas) «nome (obrigatório e único)»; [Penpot T41](../../telas/index.md#t41) «Já existe uma oficina com este nome. Use outro nome.» |
-| <a id="rn-ofi-cadastro-02"></a>RN-OFI-CADASTRO-02 | O ambiente é obrigatório. Só ambientes internos podem ser escolhidos. | [HU15](../../HISTORIA-DE-USUARIO.md#hu15--cadastro-de-oficinas) «ambiente (obrigatório, lista da HU04, só ambientes internos)» |
+| <a id="rn-ofi-cadastro-01"></a>RN-OFI-CADASTRO-01 | O nome é obrigatório e único. Nome repetido gera mensagem de erro. | [HU15](../../historia-de-usuario.md#hu15--cadastro-de-oficinas) «nome (obrigatório e único)»; [Penpot T41](../../telas/index.md#t41) «Já existe uma oficina com este nome. Use outro nome.» |
+| <a id="rn-ofi-cadastro-02"></a>RN-OFI-CADASTRO-02 | O ambiente é obrigatório. Só ambientes internos podem ser escolhidos. | [HU15](../../historia-de-usuario.md#hu15--cadastro-de-oficinas) «ambiente (obrigatório, lista da HU04, só ambientes internos)» |
 | <a id="rn-ofi-cadastro-03"></a>RN-OFI-CADASTRO-03 | A lista de materiais é opcional. A oficina pode ser salva sem ela e preenchida depois. | [Penpot T41](../../telas/index.md#t41) «Você pode salvar e preencher depois.» |
-| <a id="rn-ofi-cadastro-04"></a>RN-OFI-CADASTRO-04 | A lista aceita itens consumíveis, com a quantidade por realização. | [HU15](../../HISTORIA-DE-USUARIO.md#hu15--cadastro-de-oficinas) «itens consumíveis (HU11) com quantidade por realização» |
-| <a id="rn-ofi-cadastro-05"></a>RN-OFI-CADASTRO-05 | Patrimônio não entra na lista, porque não é consumido. A #14 também citava "caixa de oficina" como tipo de item. Isso mudou com a #17: caixa é tipo de local. | [HU15](../../HISTORIA-DE-USUARIO.md#hu15--cadastro-de-oficinas) «Patrimônio não entra na lista (não é consumido — P11).»; [DECISOES §2](../../DECISOES.md#2-decidido-não-desfazer) «Caixa é um **tipo de local**, em Locais e mapa» |
-| <a id="rn-ofi-cadastro-06"></a>RN-OFI-CADASTRO-06 | O mesmo item aparece uma só vez na lista da oficina. Para mudar, altera-se a quantidade da linha. | [HU15](../../HISTORIA-DE-USUARIO.md#hu15--cadastro-de-oficinas) «O mesmo item não pode aparecer duas vezes na lista da mesma oficina.» |
-| <a id="rn-ofi-cadastro-07"></a>RN-OFI-CADASTRO-07 | A quantidade segue a regra de fração da unidade do item. Unidade sem fração exige número inteiro. | [HU15](../../HISTORIA-DE-USUARIO.md#hu15--cadastro-de-oficinas) «A quantidade da lista respeita a regra de fração da unidade do item (HU08).» |
+| <a id="rn-ofi-cadastro-04"></a>RN-OFI-CADASTRO-04 | A lista aceita itens consumíveis, com a quantidade por realização. | [HU15](../../historia-de-usuario.md#hu15--cadastro-de-oficinas) «itens consumíveis (HU11) com quantidade por realização» |
+| <a id="rn-ofi-cadastro-05"></a>RN-OFI-CADASTRO-05 | Patrimônio não entra na lista, porque não é consumido. A #14 também citava "caixa de oficina" como tipo de item. Isso mudou com a #17: caixa é tipo de local. | [HU15](../../historia-de-usuario.md#hu15--cadastro-de-oficinas) «Patrimônio não entra na lista (não é consumido — P11).»; [DECISOES §2](../../decisoes.md#2-decidido-não-desfazer) «Caixa é um **tipo de local**, em Locais e mapa» |
+| <a id="rn-ofi-cadastro-06"></a>RN-OFI-CADASTRO-06 | O mesmo item aparece uma só vez na lista da oficina. Para mudar, altera-se a quantidade da linha. | [HU15](../../historia-de-usuario.md#hu15--cadastro-de-oficinas) «O mesmo item não pode aparecer duas vezes na lista da mesma oficina.» |
+| <a id="rn-ofi-cadastro-07"></a>RN-OFI-CADASTRO-07 | A quantidade segue a regra de fração da unidade do item. Unidade sem fração exige número inteiro. | [HU15](../../historia-de-usuario.md#hu15--cadastro-de-oficinas) «A quantidade da lista respeita a regra de fração da unidade do item (HU08).» |
 | <a id="rn-ofi-cadastro-08"></a>RN-OFI-CADASTRO-08 | Ao agendar, o sistema avisa se faltar material no ambiente. O agendamento continua permitido. | [Penpot T41](../../telas/index.md#t41) «Ao agendar, o sistema avisa se faltar material no ambiente.» |
 | <a id="rn-ofi-cadastro-09"></a>RN-OFI-CADASTRO-09 | A lista é a base da previsão de falta de material no painel de alertas (T14). | [#1](https://github.com/SouJavaBrasilia/SesiLab/issues/1) «É a base da previsão de insuficiência no T14.» |
 
@@ -51,7 +51,7 @@ Mensagens de erro da tela:
 
 ## Dados
 
-O banco é uma proposta em revisão (`docs/2026-12-23-review-bruno/banco-de-dados.sql`).
+O banco é uma proposta em revisão (`docs/banco/banco-de-dados.sql`).
 
 | Coluna | O que guarda | Vazio? |
 |---|---|---|
@@ -91,13 +91,13 @@ A chave primária (`oficina_id`, `item_id`) impede item repetido. As definiçõe
 
 Em todos os casos, pergunte ao time na issue.
 
-- Kits, reserva, modelos de oficina, participantes e agendamentos importados: pedidos na [reunião](../../Resumo%20da%20reuni%C3%A3o%20%E2%80%93%20Projeto%20SESILAB.md#8-controle-de-oficinas-e-montagem-de-kits), sem tela ([DECISOES §3](../../DECISOES.md#3-em-aberto-não-inventar)). Isso inclui preparar kits para oficinas itinerantes.
-- O ambiente do agendamento pode ser diferente do da oficina? Vem preenchido e o banco não bloqueia (HU21, [DECISOES §3](../../DECISOES.md#3-em-aberto-não-inventar)).
+- Kits, reserva, modelos de oficina, participantes e agendamentos importados: pedidos na [reunião](../../resumo-da-reuniao-projeto-sesilab.md#8-controle-de-oficinas-e-montagem-de-kits), sem tela ([DECISOES §3](../../decisoes.md#3-em-aberto-não-inventar)). Isso inclui preparar kits para oficinas itinerantes.
+- O ambiente do agendamento pode ser diferente do da oficina? Vem preenchido e o banco não bloqueia (HU21, [DECISOES §3](../../decisoes.md#3-em-aberto-não-inventar)).
 - Há o botão "Editar oficina", mas as telas lidas não incluem a edição salva nem exclusão ou desativação de oficina. HU15 e #14 não definem essas regras.
 
 ## Checklist de mudança
 
-- Ler [DECISOES.md](../../DECISOES.md) antes.
+- Ler [decisoes.md](../../decisoes.md) antes.
 - Telas: conferir lista, formulário, janela de materiais, erros e detalhes (T41).
 - Banco: conferir `oficina` e `oficina_material`, e as referências a `ambiente` e `item`.
 - Regras: nome único, ambiente interno, só consumíveis, sem repetição e fração da unidade.
@@ -109,7 +109,7 @@ Em todos os casos, pergunte ao time na issue.
 
 - [Domínio oficinas](../oficinas.md): como o cadastro se liga às outras funcionalidades.
 - [Índice de telas, T41](../../telas/index.md#t41): telas desta funcionalidade.
-- [HU21, agendamento](../../HISTORIA-DE-USUARIO.md#hu21--cadastro-de-agendamento-de-oficina): usa a oficina e o ambiente.
-- [HU08, unidades de medida](../../HISTORIA-DE-USUARIO.md#hu08--cadastro-de-unidades-de-medida): define a regra de fração.
-- [HU04, ambientes](../../HISTORIA-DE-USUARIO.md#hu04--cadastro-de-ambientes): origem da lista de ambientes.
-- [HU11, item consumível](../../HISTORIA-DE-USUARIO.md#hu11--cadastro-de-item-consumível): itens que entram na lista.
+- [HU21, agendamento](../../historia-de-usuario.md#hu21--cadastro-de-agendamento-de-oficina): usa a oficina e o ambiente.
+- [HU08, unidades de medida](../../historia-de-usuario.md#hu08--cadastro-de-unidades-de-medida): define a regra de fração.
+- [HU04, ambientes](../../historia-de-usuario.md#hu04--cadastro-de-ambientes): origem da lista de ambientes.
+- [HU11, item consumível](../../historia-de-usuario.md#hu11--cadastro-de-item-consumível): itens que entram na lista.

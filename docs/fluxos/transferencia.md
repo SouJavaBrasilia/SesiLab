@@ -39,8 +39,8 @@ As telas da importação são as `T20 · Importar CSV`. Elas servem para «Cadas
 ## Em aberto
 
 - **Colunas do CSV:** as telas não mostram a lista completa de colunas. Fontes: [#20](https://github.com/SouJavaBrasilia/SesiLab/issues/20) e Penpot T20. Pergunte ao time na issue.
-- **Exportar os itens de um local:** a [reunião de 10/12](../Resumo%20da%20reuni%C3%A3o%20%E2%80%93%20Projeto%20SESILAB.md#7-importação-exportação-e-movimentação-em-massa) pediu exportar, mudar o destino e importar. Não há botão para exportar por local. Fonte: [DECISOES §3](../DECISOES.md#3-em-aberto-não-inventar). Pergunte ao time na issue.
-- **Importar CSV no patrimônio:** a decisão #20 mantém o botão na transferência, mas a tela T31 Patrimônio não o mostra. Fontes: [DECISOES §2](../DECISOES.md#2-decidido-não-desfazer) e Penpot T31. Pergunte ao time na issue.
+- **Exportar os itens de um local:** a [reunião de 10/12](../resumo-da-reuniao-projeto-sesilab.md#7-importação-exportação-e-movimentação-em-massa) pediu exportar, mudar o destino e importar. Não há botão para exportar por local. Fonte: [DECISOES §3](../decisoes.md#3-em-aberto-não-inventar). Pergunte ao time na issue.
+- **Importar CSV no patrimônio:** a decisão #20 mantém o botão na transferência, mas a tela T31 Patrimônio não o mostra. Fontes: [DECISOES §2](../decisoes.md#2-decidido-não-desfazer) e Penpot T31. Pergunte ao time na issue.
 - **Estornar uma transferência:** a tela concluída tem o botão. Não se sabe quem pode, até quando, nem o que acontece sem saldo no destino. Fonte: Penpot T31. Pergunte ao time na issue.
 - **Kits e reserva:** a reunião fala em transferir itens para uma caixa de preparação e bloquear quantidades. Não há tela. Fonte: DECISOES §3. Pergunte ao time na issue.
 - **Mudar uma caixa de ambiente:** não há tela. Fontes: #17 e DECISOES §3. Pergunte ao time na issue.

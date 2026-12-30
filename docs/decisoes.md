@@ -2,14 +2,14 @@
 
 Atualizado em 23/12/2026. **Leia este arquivo antes de mudar telas, banco ou documentação.**
 
-As [histórias de usuário](HISTORIA-DE-USUARIO.md) são de 28/10/2026. As issues e a reunião de 10/12 são mais novas e mudaram várias regras. Quem usou só as histórias desfez decisões do time; este arquivo existe para isso não se repetir.
+As [histórias de usuário](historia-de-usuario.md) são de 28/10/2026. As issues e a reunião de 10/12 são mais novas e mudaram várias regras. Quem usou só as histórias desfez decisões do time; este arquivo existe para isso não se repetir.
 
 ## 1. Qual fonte vale mais
 
 Quando duas fontes discordam, vale a mais nova:
 
 1. Issues de 19/12 em diante: #17, #18, #20, #21 e #22
-2. [Reunião de 10/12/2026](Resumo%20da%20reuni%C3%A3o%20%E2%80%93%20Projeto%20SESILAB.md)
+2. [Reunião de 10/12/2026](resumo-da-reuniao-projeto-sesilab.md)
 3. Issues de design de novembro: #10, #12, #13, #14 e #15
 4. Issue #1, comentário de 14/10 (premissas P1 a P15 e telas T01 a T63)
 5. Histórias de usuário, de 28/10

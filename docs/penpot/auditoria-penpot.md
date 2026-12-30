@@ -1,6 +1,6 @@
 # SesiLab · Auditoria do protótipo Penpot
 
-> **Leia antes:** as regras em vigor estão em [DECISOES.md](../DECISOES.md). Esta auditoria comparou as telas principalmente com as histórias de 28/10 e tratou como "decisão pendente" pedidos que as issues já tinham respondido.
+> **Leia antes:** as regras em vigor estão em [decisoes.md](../decisoes.md). Esta auditoria comparou as telas principalmente com as histórias de 28/10 e tratou como "decisão pendente" pedidos que as issues já tinham respondido.
 
 ## Situação em 23/12/2026
 
@@ -14,7 +14,7 @@ As correções desta auditoria foram aplicadas no arquivo **web** do Penpot. Dep
 | L01 | Nº de patrimônio obrigatório | Opcional | HU12 |
 | B08 | Remover a etiqueta do item | A etiqueta fica | #22 |
 
-As tabelas abaixo descrevem o estado **antes** das correções. Onde a "Correção sugerida" discordar de DECISOES.md, vale DECISOES.md.
+As tabelas abaixo descrevem o estado **antes** das correções. Onde a "Correção sugerida" discordar de decisoes.md, vale decisoes.md.
 
 ## Auditoria original
 
@@ -34,7 +34,7 @@ As tabelas abaixo descrevem o estado **antes** das correções. Onde a "Correç�
 
 Origem: 31 em telas que o assistente criou ou editou (incluindo o modelo do banco), 54 já existiam, 7 dependem de decisão do produto.
 
-Fontes: arquivo do Penpot, issue #1, `docs/HISTORIA-DE-USUARIO.md`, resumo da reunião de 10/12 e issues #17 a #22.
+Fontes: arquivo do Penpot, issue #1, `docs/historia-de-usuario.md`, resumo da reunião de 10/12 e issues #17 a #22.
 
 **O que esta auditoria não cobre:** leitor de tela e navegação por teclado, o Kanban e o Notion, e uma nova revisão visual de cada tela. As contagens vêm da leitura automática do arquivo; as contradições de conteúdo foram conferidas uma a uma, mas pode haver outras.
 

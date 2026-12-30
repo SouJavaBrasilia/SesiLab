@@ -28,4 +28,4 @@ Cada página conta um caminho de ponta a ponta: os passos, as telas que aparecem
 
 - [Telas](../telas/index.md): catálogo das telas do Penpot.
 - [Fluxo de trabalho](../fluxo-de-trabalho.md): como a wiki e o projeto se organizam.
-- [Decisões](../DECISOES.md): o que já está decidido e o que está em aberto.
+- [Decisões](../decisoes.md): o que já está decidido e o que está em aberto.

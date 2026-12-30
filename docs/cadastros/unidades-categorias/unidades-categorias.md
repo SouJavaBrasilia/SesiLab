@@ -19,10 +19,10 @@ O Administrador mantém as unidades de medida e as categorias de item em Cadastr
 
 | Id | Regra | Fonte |
 | --- | --- | --- |
-| <a id="rn-cad-unidades-01"></a>RN-CAD-UNIDADES-01 | A unidade tem nome obrigatório e único, sigla opcional e "permite fração" (sim/não). A sigla da unidade é opcional. | [HU08](../../HISTORIA-DE-USUARIO.md#hu08--cadastro-de-unidades-de-medida) «Campos: nome (obrigatório e único), sigla (opcional) e "permite fração" (sim/não).» |
-| <a id="rn-cad-unidades-02"></a>RN-CAD-UNIDADES-02 | Carga inicial de unidades: caixa, pacote, unidade, rolo, pote, kit, lata, bobina, placa e maleta. A unidade "cm" depende da confirmação acima. | [HU08](../../HISTORIA-DE-USUARIO.md#hu08--cadastro-de-unidades-de-medida) «Carga inicial (seção 3.1): caixa, pacote, unidade, rolo, pote, kit, lata, bobina, placa, maleta.» |
-| <a id="rn-cad-unidades-03"></a>RN-CAD-UNIDADES-03 | Em unidades que não permitem fração, o sistema aceita só números inteiros. | [HU08](../../HISTORIA-DE-USUARIO.md#hu08--cadastro-de-unidades-de-medida) «Em unidades que não permitem fração, o sistema aceita só números inteiros.» |
-| <a id="rn-cad-unidades-04"></a>RN-CAD-UNIDADES-04 | Em unidades que permitem fração, o sistema aceita números decimais. | [HU08](../../HISTORIA-DE-USUARIO.md#hu08--cadastro-de-unidades-de-medida) «Em unidades que permitem fração, o sistema aceita números decimais.» |
+| <a id="rn-cad-unidades-01"></a>RN-CAD-UNIDADES-01 | A unidade tem nome obrigatório e único, sigla opcional e "permite fração" (sim/não). A sigla da unidade é opcional. | [HU08](../../historia-de-usuario.md#hu08--cadastro-de-unidades-de-medida) «Campos: nome (obrigatório e único), sigla (opcional) e "permite fração" (sim/não).» |
+| <a id="rn-cad-unidades-02"></a>RN-CAD-UNIDADES-02 | Carga inicial de unidades: caixa, pacote, unidade, rolo, pote, kit, lata, bobina, placa e maleta. A unidade "cm" depende de confirmação (ver [Em aberto](#em-aberto)). | [HU08](../../historia-de-usuario.md#hu08--cadastro-de-unidades-de-medida) «Carga inicial (seção 3.1): caixa, pacote, unidade, rolo, pote, kit, lata, bobina, placa, maleta.» |
+| <a id="rn-cad-unidades-03"></a>RN-CAD-UNIDADES-03 | Em unidades que não permitem fração, o sistema aceita só números inteiros. | [HU08](../../historia-de-usuario.md#hu08--cadastro-de-unidades-de-medida) «Em unidades que não permitem fração, o sistema aceita só números inteiros.» |
+| <a id="rn-cad-unidades-04"></a>RN-CAD-UNIDADES-04 | Em unidades que permitem fração, o sistema aceita números decimais. | [HU08](../../historia-de-usuario.md#hu08--cadastro-de-unidades-de-medida) «Em unidades que permitem fração, o sistema aceita números decimais.» |
 | <a id="rn-cad-unidades-05"></a>RN-CAD-UNIDADES-05 | A lista de categorias de item não tem estoque mínimo; não há coluna de estoque mínimo na aba Categorias de item. | [#21](https://github.com/SouJavaBrasilia/SesiLab/issues/21) «Remover a coluna estoque mínimo na tela cadastro auxiliares na Aba Categorias de itens» |
 | <a id="rn-cad-unidades-06"></a>RN-CAD-UNIDADES-06 | O nome de unidade e de categoria de item não pode se repetir; maiúsculas e minúsculas não diferenciam o nome. | [Penpot T61](../../telas/index.md) «Maiúsculas e minúsculas não diferenciam o nome.» |
 | <a id="rn-cad-unidades-07"></a>RN-CAD-UNIDADES-07 | Inativar unidade ou categoria de item tira a lista das escolhas, continua onde já é usada e pode ser reativada depois. | [Penpot T61](../../telas/index.md) «Ela some das listas de escolha e continua onde já é usada. Você pode reativar depois.» |
@@ -33,16 +33,16 @@ O Administrador mantém as unidades de medida e as categorias de item em Cadastr
 
 | Item | Valores e obrigatoriedade | Fonte |
 | --- | --- | --- |
-| Nome da unidade | Obrigatório e único; sem diferenciar maiúsculas e minúsculas. | [HU08](../../HISTORIA-DE-USUARIO.md#hu08--cadastro-de-unidades-de-medida), [Penpot T61](../../telas/index.md) |
-| Sigla da unidade | Opcional; exemplo: `un.`, `m`, `cm`. | [HU08](../../HISTORIA-DE-USUARIO.md#hu08--cadastro-de-unidades-de-medida), [T61](../../telas/index.md) |
-| Permite fração | Obrigatório na tela; Sim ou Não; no SQL não aceita nulo. | [Penpot T61](../../telas/index.md), [banco](../../2026-12-23-review-bruno/banco-de-dados.sql) |
-| Quantidade sem fração | Só números inteiros. | [HU08](../../HISTORIA-DE-USUARIO.md#hu08--cadastro-de-unidades-de-medida) |
-| Quantidade com fração | Números decimais, como 0,5 ou 1,5. | [HU08](../../HISTORIA-DE-USUARIO.md#hu08--cadastro-de-unidades-de-medida) |
-| Carga inicial | caixa, pacote, unidade, rolo, pote, kit, lata, bobina, placa e maleta; "cm" depende de confirmação. | [HU08](../../HISTORIA-DE-USUARIO.md#hu08--cadastro-de-unidades-de-medida) |
-| Nome da categoria de item | Obrigatório e único; sem diferenciar maiúsculas e minúsculas. | [Penpot T61](../../telas/index.md), [banco](../../2026-12-23-review-bruno/banco-de-dados.sql) |
+| Nome da unidade | Obrigatório e único; sem diferenciar maiúsculas e minúsculas. | [HU08](../../historia-de-usuario.md#hu08--cadastro-de-unidades-de-medida), [Penpot T61](../../telas/index.md) |
+| Sigla da unidade | Opcional; exemplo: `un.`, `m`, `cm`. | [HU08](../../historia-de-usuario.md#hu08--cadastro-de-unidades-de-medida), [T61](../../telas/index.md) |
+| Permite fração | Obrigatório na tela; Sim ou Não; no SQL não aceita nulo. | [Penpot T61](../../telas/index.md), [banco](../../banco/banco-de-dados.sql) |
+| Quantidade sem fração | Só números inteiros. | [HU08](../../historia-de-usuario.md#hu08--cadastro-de-unidades-de-medida) |
+| Quantidade com fração | Números decimais, como 0,5 ou 1,5. | [HU08](../../historia-de-usuario.md#hu08--cadastro-de-unidades-de-medida) |
+| Carga inicial | caixa, pacote, unidade, rolo, pote, kit, lata, bobina, placa e maleta; "cm" depende de confirmação. | [HU08](../../historia-de-usuario.md#hu08--cadastro-de-unidades-de-medida) |
+| Nome da categoria de item | Obrigatório e único; sem diferenciar maiúsculas e minúsculas. | [Penpot T61](../../telas/index.md), [banco](../../banco/banco-de-dados.sql) |
 | Estoque mínimo da categoria | Não existe na lista de categorias de item (#21). | [#21](https://github.com/SouJavaBrasilia/SesiLab/issues/21) |
 | Situação | Ativo ou inativo; inativar some das listas e mantém o uso onde já existe; dá para reativar. | [Penpot T61](../../telas/index.md) |
-| Itens e Em uso | Contagens calculadas nas listas, não gravadas. | [campos](../../2026-12-23-review-bruno/banco-de-dados-campos.md) |
+| Itens e Em uso | Contagens calculadas nas listas, não gravadas. | [campos](../../banco/banco-de-dados-campos.md) |
 
 ## Dados
 
@@ -60,6 +60,8 @@ Proposta do SQL de 23/12/2026; sem código de aplicação.
 | `categoria_item` | `ativo` | Categoria ativa | Não |
 
 O item referencia as duas tabelas por `item.unidade_id` e `item.categoria_item_id`; a categoria é opcional no item.
+
+O SQL proposto não impede quantidade decimal em unidade sem fração, nem desligar "permite fração" com saldo decimal; a aplicação precisa validar ([RN-CAD-UNIDADES-03](#rn-cad-unidades-03), [RN-CAD-UNIDADES-08](#rn-cad-unidades-08)).
 
 ## Telas
 
@@ -81,8 +83,8 @@ O item referencia as duas tabelas por `item.unidade_id` e `item.categoria_item_i
 
 ## Em aberto
 
-- Onde fica o estoque mínimo, depois da #21? A #21 removeu a coluna de estoque mínimo das categorias de item; a nota em [DECISOES](../../DECISOES.md#3-em-aberto-não-inventar) diz "No item, comparado com o saldo total", mas isso é suposição, não decisão ([#21](https://github.com/SouJavaBrasilia/SesiLab/issues/21)). Pergunte ao time na issue.
-- A unidade "cm" entra na carga inicial? A HU08 a lista, mas diz que ela depende de confirmação ([HU08](../../HISTORIA-DE-USUARIO.md#hu08--cadastro-de-unidades-de-medida)). Pergunte ao time na issue.
+- Onde fica o estoque mínimo, depois da #21? A #21 removeu a coluna de estoque mínimo das categorias de item; a nota em [DECISOES](../../decisoes.md#3-em-aberto-não-inventar) diz "No item, comparado com o saldo total", mas isso é suposição, não decisão ([#21](https://github.com/SouJavaBrasilia/SesiLab/issues/21)). Pergunte ao time na issue.
+- A unidade "cm" entra na carga inicial? A HU08 não a inclui na lista e diz que ela depende de confirmação ([HU08](../../historia-de-usuario.md#hu08--cadastro-de-unidades-de-medida)). Pergunte ao time na issue.
 
 ## Checklist de mudança
 

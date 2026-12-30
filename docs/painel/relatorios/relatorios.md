@@ -27,7 +27,7 @@ Os relatórios mostram o consumo por turma e agendamento (T50) e a média de mat
 | <a id="rn-pai-rel-06"></a>RN-PAI-REL-06 | Em T52, o mínimo é do item e é comparado com o saldo total, não com o saldo de cada local. Mudou: a P13 punha o mínimo na categoria, e a #21 o tirou da lista de categorias. É uma suposição (ver Em aberto). | [Penpot T52](../../telas/index.md#t52) «O mínimo é comparado com o saldo total do item.» |
 | <a id="rn-pai-rel-07"></a>RN-PAI-REL-07 | O relatório de tentativas bloqueadas (T53) mostra, por período, os itens que mais faltaram nas oficinas. | [#1](https://github.com/SouJavaBrasilia/SesiLab/issues/1) «Tentativas bloqueadas por período** — itens que mais faltaram nas oficinas.» |
 | <a id="rn-pai-rel-08"></a>RN-PAI-REL-08 | Uma tentativa bloqueada não muda o saldo. | [Penpot T53](../../telas/index.md#t53) «Bloqueios não alteram o saldo. Reponha os itens que se repetem.» |
-| <a id="rn-pai-rel-09"></a>RN-PAI-REL-09 | T52 também lista patrimônio. Ele não é guardado em `saldo`: as peças são contadas em `bem_patrimonial`. | [Banco proposto](../../2026-12-23-review-bruno/banco-de-dados.sql) «Patrimônio é contado em bem_patrimonial, nunca em saldo» |
+| <a id="rn-pai-rel-09"></a>RN-PAI-REL-09 | T52 também lista patrimônio. Ele não é guardado em `saldo`: as peças são contadas em `bem_patrimonial`. | [Banco proposto](../../banco/banco-de-dados.sql) «Patrimônio é contado em bem_patrimonial, nunca em saldo» |
 
 ## Valores
 
@@ -47,7 +47,7 @@ Os relatórios mostram o consumo por turma e agendamento (T50) e a média de mat
 
 ## Dados
 
-O banco é uma proposta em revisão. O mapeamento das telas está em [banco-de-dados-campos.md](../../2026-12-23-review-bruno/banco-de-dados-campos.md), e as tabelas estão em [banco-de-dados.sql](../../2026-12-23-review-bruno/banco-de-dados.sql). A tabela abaixo traz os dados mapeados para os relatórios. Se cada coluna aceita vazio não foi conferido nesta página; veja o SQL.
+O banco é uma proposta em revisão. O mapeamento das telas está em [banco-de-dados-campos.md](../../banco/banco-de-dados-campos.md), e as tabelas estão em [banco-de-dados.sql](../../banco/banco-de-dados.sql). A tabela abaixo traz os dados mapeados para os relatórios. Se cada coluna aceita vazio não foi conferido nesta página; veja o SQL.
 
 | Tela | Tabela e colunas | O que guardam ou para que servem |
 |---|---|---|
@@ -59,7 +59,8 @@ O banco é uma proposta em revisão. O mapeamento das telas está em [banco-de-d
 | T52 | `lote`: `validade` | Validade do lote. |
 | T52 | `bem_patrimonial`: `local_id`, `situacao` | Local e situação de cada peça de patrimônio, para contá-las. |
 | T51 | calculado, não gravado | Os valores do relatório são calculados. |
-| T53 | calculado, não gravado | Os valores do relatório são calculados. |
+| T53 | `tentativa_bloqueada`: `agendamento_id`, `item_id`, `local_id`, `totem_id`, `quantidade_solicitada`, `saldo_no_momento`, `registrada_em` | Origem do relatório: cada bloqueio gravado (todas obrigatórias). Os totais são calculados a partir dele, não gravados. |
+| T53 | `agendamento`: `turma_id`, `oficina_id` | Turma e oficina de cada bloqueio, pelo `agendamento_id`. |
 
 ## Telas
 
@@ -74,19 +75,19 @@ O banco é uma proposta em revisão. O mapeamento das telas está em [banco-de-d
 
 Para cada ponto, pergunte ao time na issue.
 
-- **Estoque mínimo.** Depois da #21, está no item e é comparado com o saldo total. É suposição, não decisão. Fonte: [DECISOES §3](../../DECISOES.md#3-em-aberto-não-inventar).
-- **Sobras.** A P9 diz que não voltam ao estoque. A reunião pede registrar o que voltou. A resposta afeta o cálculo do consumo. Fonte: [DECISOES §3](../../DECISOES.md#3-em-aberto-não-inventar).
-- **Perfil Usuário.** A reunião fala em consulta e retirada, mas a P2 só prevê dois logins. Não está definido se esse perfil vê relatórios. Fonte: [DECISOES §3](../../DECISOES.md#3-em-aberto-não-inventar).
+- **Estoque mínimo.** Depois da #21, está no item e é comparado com o saldo total. É suposição, não decisão. Fonte: [DECISOES §3](../../decisoes.md#3-em-aberto-não-inventar).
+- **Sobras.** A P9 diz que não voltam ao estoque. A reunião pede registrar o que voltou. A resposta afeta o cálculo do consumo. Fonte: [DECISOES §3](../../decisoes.md#3-em-aberto-não-inventar).
+- **Perfil Usuário.** A reunião fala em consulta e retirada, mas a P2 só prevê dois logins. Não está definido se esse perfil vê relatórios. Fonte: [DECISOES §3](../../decisoes.md#3-em-aberto-não-inventar).
 - **Cálculos de T50 e T51.** As fontes não dizem como os estornos entram no consumo, como se somam unidades diferentes nem como se calcula "previsto × real". Fonte: Penpot T50 e T51.
 - **Formato de "Exportar posição".** A tela não informa. Fonte: Penpot T52.
-- **Prazo de validade.** T52 mostra 30 dias. A #1 diz que o prazo é configurável no painel de alertas (T14), mas não diz se vale para T52. Fonte: [#1](https://github.com/SouJavaBrasilia/SesiLab/issues/1).
+- **Prazo de validade.** T52 mostra 30 dias. A #1 diz que o prazo do alerta de validade do T14 é configurável, mas não diz onde se configura nem se vale para T52. O T14 não tem esse controle e o banco proposto não tem coluna para o prazo. Fonte: [#1](https://github.com/SouJavaBrasilia/SesiLab/issues/1).
 
 ## Checklist de mudança
 
 - Conferir as telas T50 a T53: filtros, colunas, totais e botões de exportação.
-- Conferir no [banco proposto](../../2026-12-23-review-bruno/banco-de-dados.sql) e no [mapeamento de campos](../../2026-12-23-review-bruno/banco-de-dados-campos.md) se os dados usados existem.
+- Conferir no [banco proposto](../../banco/banco-de-dados.sql) e no [mapeamento de campos](../../banco/banco-de-dados-campos.md) se os dados usados existem.
 - Em T52, contar patrimônio em `bem_patrimonial`, nunca em `saldo`.
-- Conferir as regras RN-PAI-REL desta página e a [DECISOES](../../DECISOES.md#2-decidido-não-desfazer).
+- Conferir as regras RN-PAI-REL desta página e a [DECISOES](../../decisoes.md#2-decidido-não-desfazer).
 - Não voltar o estoque mínimo para a categoria (#21).
 - Ver o impacto em movimentações, oficinas, agendamentos e painel de alertas.
 - Rodar `python3 scripts/verificar_decisoes.py`.
@@ -95,6 +96,6 @@ Para cada ponto, pergunte ao time na issue.
 
 - [Domínio painel](../painel.md): visão do conjunto.
 - [Índice de telas](../../telas/index.md): T50 a T53; T14 (alertas) e T54 (auditoria) são telas próximas.
-- [HU20, histórico de movimentações](../../HISTORIA-DE-USUARIO.md#hu20--histórico-de-movimentações): registros por trás do consumo.
-- [HU15, cadastro de oficinas](../../HISTORIA-DE-USUARIO.md#hu15--cadastro-de-oficinas): origem do material previsto.
-- [HU21, agendamento de oficina](../../HISTORIA-DE-USUARIO.md#hu21--cadastro-de-agendamento-de-oficina): liga o consumo à turma.
+- [HU20, histórico de movimentações](../../historia-de-usuario.md#hu20--histórico-de-movimentações): registros por trás do consumo.
+- [HU15, cadastro de oficinas](../../historia-de-usuario.md#hu15--cadastro-de-oficinas): origem do material previsto.
+- [HU21, agendamento de oficina](../../historia-de-usuario.md#hu21--cadastro-de-agendamento-de-oficina): liga o consumo à turma.

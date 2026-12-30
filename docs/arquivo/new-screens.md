@@ -1,6 +1,6 @@
 # SESI LAB · Gestão de estoque — Telas novas (T20, T22, T30, T61, T62, Caixas de oficina e HU14)
 
-> **Relatório antigo, só como histórico. Não é requisito.** Parte do que está aqui foi desfeita depois (por exemplo, as telas de Caixas de oficina, pela #17). Antes de mudar algo, leia [DECISOES.md](../DECISOES.md).
+> **Relatório antigo, só como histórico. Não é requisito.** Parte do que está aqui foi desfeita depois (por exemplo, as telas de Caixas de oficina, pela #17). Antes de mudar algo, leia [decisoes.md](../decisoes.md).
 
 Especificação de execução dos boards que faltam no arquivo `bruno-review-Web`
 (`44a908ac-e72e-813b-8008-fe93705d8415`). Documento **offline**: nenhum board foi criado
@@ -17,7 +17,7 @@ nesta tarefa; a criação acontece na tarefa de execução, com os scripts de
   y=204. Sem “voltar”: migalha em y=84, título em y=112, subtítulo em y=150, conteúdo em y=188.
 - **Tipografia:** somente Inter; 11 px é o mínimo. Títulos de card 16/600; seção 18/600;
   corpo 13–14; helper 12; KPI 28/600.
-- **Cores:** somente a paleta de `docs/2026-12-23-review-bruno/design-system-penpot.md` fora dos componentes.
+- **Cores:** somente a paleta de `docs/penpot/design-system-penpot.md` fora dos componentes.
 - **Cards:** raio 10, fundo `#FFFFFF`, borda 1 px `#E2E8F0`; sombra só em painéis e modais.
 - **Tabelas:** cabeçalho 42 px (`#F1F5F9`, texto 12/600 `#52627A`), linhas de 56 px
   (`#FFFFFF`, divisória inferior 1 px `#E2E8F0`), padding lateral 16. As tabelas desta

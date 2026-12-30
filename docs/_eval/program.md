@@ -6,17 +6,17 @@ Adaptação do `program.md` de Karpathy (github.com/karpathy/autoresearch). Um a
 
 ## Fontes, da mais forte para a mais fraca
 
-1. `docs/DECISOES.md` (23/12/2026): §2 é o que está decidido, §3 é o que está em aberto. **Ele ganha de tudo.**
-2. A revisão de 23/12, em `docs/2026-12-23-review-bruno/`, **mais atual que o resto de `docs/`**: `banco-de-dados.sql`, `banco-de-dados-campos.md` (que campo de que tela vai para que coluna), `auditoria-penpot.md` (seção "Situação em 23/12/2026") e `design-system-penpot.md`.
+1. `docs/decisoes.md` (23/12/2026): §2 é o que está decidido, §3 é o que está em aberto. **Ele ganha de tudo.**
+2. A revisão de 23/12, **mais atual que o resto de `docs/`**: em `docs/banco/`, `banco-de-dados.sql` e `banco-de-dados-campos.md` (que campo de que tela vai para que coluna), em `docs/penpot/`, `auditoria-penpot.md` (seção "Situação em 23/12/2026") e `design-system-penpot.md`.
 3. O protótipo vivo do Penpot, lido em 29/12/2026: `docs/_eval/penpot-telas.md` tem o texto visível de cada tela. Vale para o que a tela mostra: nomes, campos, `*` de obrigatório, botões, mensagens, estados. Pessoas e quantidades ali são exemplos, não regra.
 4. Issues de 19/12/2026 em diante: #17, #18, #20, #21, #22 (`docs/_eval/issues.md` tem todas)
-5. `docs/Resumo da reunião – Projeto SESILAB.md` (10/12/2026)
+5. `docs/resumo-da-reuniao-projeto-sesilab.md` (10/12/2026)
 6. Issues #10, #12, #13, #14, #15, depois a issue #1 (premissas P1 a P15, telas T, fluxos F1 a F6)
-7. `docs/HISTORIA-DE-USUARIO.md` (28/10/2026) e os outros arquivos da raiz de `docs/`
+7. `docs/historia-de-usuario.md` (28/10/2026) e os outros arquivos da raiz de `docs/`
 
-Quando a tela ou o banco disser algo diferente de uma história, vale a tela ou o banco: escreva a regra atual e diga em poucas palavras o que mudou. Se a tela contrariar DECISOES.md, não escolha: ponha em `## Em aberto`.
+Quando a tela ou o banco disser algo diferente de uma história, vale a tela ou o banco: escreva a regra atual e diga em poucas palavras o que mudou. Se a tela contrariar decisoes.md, não escolha: ponha em `## Em aberto`.
 
-Dentro da pasta da revisão, os arquivos que começam com "Relatório antigo, só como histórico" (`new-screens.md`, `resumo-ajustes-*`, `use-case-fixes-*`, `brief-uc-*`) não são fonte. As tabelas de achados da auditoria descrevem o estado **antes** das correções: não as use como estado atual.
+Em `docs/arquivo/`, os arquivos que começam com "Relatório antigo, só como histórico" (`new-screens.md`, `resumo-ajustes-*`, `use-case-fixes-*`, `brief-uc-*`) não são fonte. As tabelas de achados da auditoria descrevem o estado **antes** das correções: não as use como estado atual.
 
 O banco é uma proposta em revisão. Não existe código da aplicação: nunca escreva que algo "está implementado".
 
@@ -38,7 +38,7 @@ Português do Brasil, simples, frases curtas, sem emoji, sem propaganda. Mantenh
 - `## Regras`: tabela `| Id | Regra | Fonte |`. Uma regra por linha, com a condição e a exceção.
   Exemplo da primeira célula: `<a id="rn-est-itens-01"></a>RN-EST-ITENS-01` (prefixo = RN, sigla do domínio, funcionalidade).
   A Fonte tem link **e** um trecho literal de 4 a 20 palavras entre « », copiado sem mudar nada:
-  `[HU02](../../HISTORIA-DE-USUARIO.md#hu02--cadastro-de-usuários) «Usuário inativo não consegue entrar»`.
+  `[HU02](../../historia-de-usuario.md#hu02--cadastro-de-usuários) «Usuário inativo não consegue entrar»`.
   Issue: `[#22](https://github.com/SouJavaBrasilia/SesiLab/issues/22) «…»`. O trecho não pode ter o caractere `|`.
 - `## Valores`: tabela do que governa o comportamento: limites, estados possíveis, padrões, obrigatório ou opcional. Diga a fonte.
 - `## Dados`: as tabelas do SQL e **todas** as colunas entre crases, com o que cada uma guarda e se aceita vazio. Avise que é proposta.

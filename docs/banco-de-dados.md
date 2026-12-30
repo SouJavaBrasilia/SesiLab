@@ -8,20 +8,20 @@ palavras_chave: [banco, postgresql, tabelas, colunas, diagramas, modelo, sql]
 
 [Índice](index.md)
 
-O banco é uma **proposta em revisão** para a primeira migração. Não existe código da aplicação nesta revisão. O modelo tem 26 tabelas e 198 colunas, descritas em [banco-de-dados.sql](2026-12-23-review-bruno/banco-de-dados.sql) e mapeadas campo a campo em [banco-de-dados-campos.md](2026-12-23-review-bruno/banco-de-dados-campos.md). As regras de negócio ficam em [DECISOES.md](DECISOES.md); quando o banco e uma decisão divergirem, vale a decisão.
+O banco é uma **proposta em revisão** para a primeira migração. Não existe código da aplicação nesta revisão. O modelo tem 26 tabelas e 198 colunas, descritas em [banco-de-dados.sql](banco/banco-de-dados.sql) e mapeadas campo a campo em [banco-de-dados-campos.md](banco/banco-de-dados-campos.md). As regras de negócio ficam em [decisoes.md](decisoes.md); quando o banco e uma decisão divergirem, vale a decisão.
 
 ## Diagramas
 
-Os seis diagramas da revisão de 23/12/2026 estão em `docs/2026-12-23-review-bruno/diagrams/`. O fonte PlantUML fica ao lado de cada imagem.
+Os seis diagramas da revisão de 23/12/2026 estão em `docs/banco/diagrams/`. O fonte PlantUML fica ao lado de cada imagem.
 
 | Diagrama | O que mostra | Imagem | Fonte |
 |---|---|---|---|
-| 00 · Completo | Visão de todas as tabelas e suas ligações. | [SVG](2026-12-23-review-bruno/diagrams/00-completo.svg) | [PUML](2026-12-23-review-bruno/diagrams/00-completo.puml) |
-| 01 · Cadastros | Ambientes, locais, ícones, unidades, categorias e itens. | [SVG](2026-12-23-review-bruno/diagrams/01-cadastros.svg) | [PUML](2026-12-23-review-bruno/diagrams/01-cadastros.puml) |
-| 02 · Estoque | Item, patrimônio, lote, saldo e movimentação. | [SVG](2026-12-23-review-bruno/diagrams/02-estoque.svg) | [PUML](2026-12-23-review-bruno/diagrams/02-estoque.puml) |
-| 03 · Oficinas | Turma, oficina, material previsto, totem e agendamento. | [SVG](2026-12-23-review-bruno/diagrams/03-oficinas.svg) | [PUML](2026-12-23-review-bruno/diagrams/03-oficinas.puml) |
-| 04 · Acesso | Usuário, link de acesso, auditoria e importação. | [SVG](2026-12-23-review-bruno/diagrams/04-acesso.svg) | [PUML](2026-12-23-review-bruno/diagrams/04-acesso.puml) |
-| 05 · Conferência | Inventário, itens conferidos e tentativas bloqueadas. | [SVG](2026-12-23-review-bruno/diagrams/05-conferencia.svg) | [PUML](2026-12-23-review-bruno/diagrams/05-conferencia.puml) |
+| 00 · Completo | Visão de todas as tabelas e suas ligações. | [SVG](banco/diagrams/00-completo.svg) | [PUML](banco/diagrams/00-completo.puml) |
+| 01 · Cadastros | Ambientes, locais, ícones, unidades, categorias e itens. | [SVG](banco/diagrams/01-cadastros.svg) | [PUML](banco/diagrams/01-cadastros.puml) |
+| 02 · Estoque | Item, patrimônio, lote, saldo e movimentação. | [SVG](banco/diagrams/02-estoque.svg) | [PUML](banco/diagrams/02-estoque.puml) |
+| 03 · Oficinas | Turma, oficina, material previsto, totem e agendamento. | [SVG](banco/diagrams/03-oficinas.svg) | [PUML](banco/diagrams/03-oficinas.puml) |
+| 04 · Acesso | Usuário, link de acesso, auditoria e importação. | [SVG](banco/diagrams/04-acesso.svg) | [PUML](banco/diagrams/04-acesso.puml) |
+| 05 · Conferência | Inventário, itens conferidos e tentativas bloqueadas. | [SVG](banco/diagrams/05-conferencia.svg) | [PUML](banco/diagrams/05-conferencia.puml) |
 
 ## Tabelas por funcionalidade
 
@@ -63,14 +63,14 @@ Cada linha aponta para o hub que explica as regras e telas daquela tabela.
 - `movimentacao` é imutável: para corrigir, registra-se um `ESTORNO` ligado por `estorno_de_id` (trigger `movimentacao_imutavel`).
 - `saldo` não aceita item do tipo `PATRIMONIO`; a peça fica em `bem_patrimonial` (trigger `saldo_sem_patrimonio`).
 - Só um agendamento liberado por ambiente, e turma inativa não pode ser agendada (decisão #1, P8; índice e trigger do SQL).
-- Não há horários sobrepostos no mesmo ambiente entre agendamentos `AGENDADO` e `LIBERADO` (restrição `ag_sem_sobreposicao`). A [HU21](HISTORIA-DE-USUARIO.md#hu21--cadastro-de-agendamento-de-oficina) pede mais: «sobrepõe a outro agendamento não cancelado no mesmo ambiente». O banco aceita sobreposição com um agendamento `ENCERRADO`; esse caso precisa ser tratado no código ou no SQL.
+- Não há horários sobrepostos no mesmo ambiente entre agendamentos `AGENDADO` e `LIBERADO` (restrição `ag_sem_sobreposicao`). A [HU21](historia-de-usuario.md#hu21--cadastro-de-agendamento-de-oficina) pede mais: «sobrepõe a outro agendamento não cancelado no mesmo ambiente». O banco aceita sobreposição com um agendamento `ENCERRADO`; esse caso precisa ser tratado no código ou no SQL.
 - Um inventário aberto por local e uma linha por item e lote em `inventario_item` (índices únicos do SQL).
-- `ambiente`, `tipo_local`, `categoria_local`, `icone`, `categoria_item`, `unidade`, `oficina`, `totem` e `usuario.login` têm nomes ou login únicos sem diferenciar maiúsculas (índices do SQL).
+- `ambiente`, `tipo_local`, `categoria_local`, `icone`, `categoria_item`, `unidade`, `oficina`, `totem` e `usuario.login` têm nomes ou login únicos sem diferenciar maiúsculas (índices do SQL). `local.codigo` fica fora: o `UNIQUE` dele diferencia maiúsculas (ver a lista abaixo).
 - A lista de categorias de item não tem estoque mínimo (decisão #21). `item.estoque_minimo` está no item por suposição; ver [Em aberto](#em-aberto).
 
 ## O que o código precisa fazer (o banco não garante)
 
-O [SQL](2026-12-23-review-bruno/banco-de-dados.sql) lista estes pontos em «O que este arquivo NÃO garante e o código Java precisa fazer».
+O [SQL](banco/banco-de-dados.sql) lista estes pontos em «O que este arquivo NÃO garante e o código Java precisa fazer».
 
 - Gravar a movimentação e o saldo na mesma transação. O SQL não obriga os dois a concordar.
 - Baixar o saldo em um só `UPDATE`, com a condição `quantidade >= :q`.
@@ -78,13 +78,16 @@ O [SQL](2026-12-23-review-bruno/banco-de-dados.sql) lista estes pontos em «O qu
 - Gerar `chave_idempotente` uma vez por retirada e repetir a mesma chave ao tentar de novo.
 - Criar os índices nas chaves estrangeiras usadas nas consultas.
 - Só desativar um local que não tenha itens.
+- Não inativar turma com agendamento futuro ou formulário liberado ([tela T40](telas/index.md#t40)). O gatilho `agendamento_valido` só impede agendar uma turma já inativa; não barra a inativação. Este ponto não está na lista do SQL.
 - Em `AJUSTE`, gravar em `quantidade` a quantidade contada menos o saldo.
 - Aceitar só números inteiros em unidade que não permite fração.
 - Na retirada do totem, gravar em `movimentacao.usuario_id` o `agendamento.liberado_por_id`, ou seja, quem liberou o formulário (decisão #1, P6).
+- Converter `local.codigo` para maiúsculas antes de gravar e comparar. A [tela T23](telas/index.md#t23) pede «Único, em maiúsculas», mas o banco aceita `M01` e `m01` como locais diferentes. Este ponto não está na lista do SQL.
+- Impedir `UPDATE` e `DELETE` em `evento_auditoria`, no código ou com um trigger. A [tela T54](telas/index.md#t54) diz «Nenhum registro pode ser alterado ou apagado», mas o trigger de imutabilidade existe só em `movimentacao`. Este ponto não está na lista do SQL.
 
 ## Em aberto
 
-Questões que afetam o modelo, a maioria registrada em [DECISOES.md](DECISOES.md); pergunte ao time na issue antes de mudar o banco.
+Questões que afetam o modelo, a maioria registrada em [decisoes.md](decisoes.md); pergunte ao time na issue antes de mudar o banco.
 
 - Categoria e ícone do local são obrigatórios? A tela não mostra `*` e o banco aceita vazio (#15).
 - O ambiente do agendamento pode ser diferente do da oficina? O banco não bloqueia (HU21).
@@ -101,10 +104,11 @@ As questões abaixo também estão em aberto, e o SQL atual não as cobre:
 - Local de estoque ou de uso contínuo; item restrito ou livre.
 - Empréstimo e devolução de patrimônio.
 - Campos do item criados pelo Administrador. Hoje o item tem campos fixos.
+- Registro dos locais criados pela carga inicial. `importacao_linha` não tem ação nem vínculo de local ([fluxo da carga](fluxos/importacao-planilhas.md#em-aberto)).
 
 ## Relacionados
 
-- [Campos das telas → banco](2026-12-23-review-bruno/banco-de-dados-campos.md): qual campo de cada tela vira qual coluna.
-- [SQL da revisão](2026-12-23-review-bruno/banco-de-dados.sql): definição das tabelas, chaves e triggers.
-- [Decisões em vigor](DECISOES.md): regras que o banco deve respeitar.
+- [Campos das telas → banco](banco/banco-de-dados-campos.md): qual campo de cada tela vira qual coluna.
+- [SQL da revisão](banco/banco-de-dados.sql): definição das tabelas, chaves e triggers.
+- [Decisões em vigor](decisoes.md): regras que o banco deve respeitar.
 - [Catálogo de itens](estoque/itens/itens.md), [inventário](estoque/inventario/inventario.md), [agenda](oficinas/agenda/agenda.md), [importação](estoque/importacao/importacao.md) e [auditoria](acesso/auditoria/auditoria.md): hubs que usam as tabelas.

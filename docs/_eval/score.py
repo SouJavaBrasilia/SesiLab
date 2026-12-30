@@ -22,9 +22,9 @@ AQUI = Path(__file__).resolve().parent
 RAIZ = Path(os.environ.get("WIKI_RAIZ") or (AQUI.parent.parent if AQUI.parent.name == "docs" else Path.cwd()))
 DOCS = RAIZ / "docs"
 SPEC = json.loads((AQUI / "spec.json").read_text(encoding="utf-8"))
-REV = "2026-12-23-review-bruno"
-FONTES = ["ARQUITETURA.md", "DECISOES.md", "DESIGN-SYSTEM.md", "HISTORIA-DE-USUARIO.md", "REUNIAO-2026-10-13.md",
-          "Resumo da reunião – Projeto SESILAB.md"]
+REVISAO = ["banco", "penpot", "arquivo"]   # onde ficaram os arquivos da revisão de 23/12/2026
+FONTES = ["arquitetura.md", "decisoes.md", "design-system.md", "historia-de-usuario.md", "reuniao-2026-10-13.md",
+          "resumo-da-reuniao-projeto-sesilab.md"]
 VAZIAS = set("para como quando pelo pela pelos pelas esta este deve devem sera cada mais todo toda todos todas com sem "
              "uma que nao sao seu sua seus suas entre sobre ainda apenas".split())
 
@@ -85,19 +85,19 @@ def coberto(frase, bls, corte):
 
 def fontes_texto():
     t = "\n".join(ler(DOCS / f) for f in FONTES)
-    t += "\n" + ler(DOCS / REV / "banco-de-dados.sql") + "\n" + ler(DOCS / REV / "banco-de-dados-campos.md")
-    t += "\n" + ler(DOCS / REV / "auditoria-penpot.md") + "\n" + ler(DOCS / REV / "design-system-penpot.md") + "\n" + ler(AQUI / "penpot-telas.md")
+    t += "\n" + ler(DOCS / "banco/banco-de-dados.sql") + "\n" + ler(DOCS / "banco/banco-de-dados-campos.md")
+    t += "\n" + ler(DOCS / "penpot/auditoria-penpot.md") + "\n" + ler(DOCS / "penpot/design-system-penpot.md") + "\n" + ler(AQUI / "penpot-telas.md")
     return t + "\n" + ler(AQUI / "issues.md") + "\n" + ler(RAIZ / "README.md")
 
 
 BRUTO = fontes_texto()
 PLANO = " " + plano(BRUTO) + " "
-HIST = secoes(ler(DOCS / "HISTORIA-DE-USUARIO.md"))
+HIST = secoes(ler(DOCS / "historia-de-usuario.md"))
 HUS = {k.split(" ")[0]: v for k, v in HIST.items()}
-DEC = secoes(ler(DOCS / "DECISOES.md"))
+DEC = secoes(ler(DOCS / "decisoes.md"))
 DECIDIDO = [" ".join(r[:2]) for r in linhas_tabela(DEC["2. Decidido: não desfazer"])[1:]]
 ABERTO = [" ".join(r[:1]) for r in linhas_tabela(DEC["3. Em aberto: não inventar"])[1:]]
-SQL = ler(DOCS / REV / "banco-de-dados.sql")
+SQL = ler(DOCS / "banco/banco-de-dados.sql")
 TELA = {m[1]: m[2] for m in re.finditer(r"^- \*\*(T\d\d) (.+(?:\n  +.+)*)", ler(AQUI / "issues.md"), re.M)}
 ISSUES = set(re.findall(r"^# Issue #(\d+)", ler(AQUI / "issues.md"), re.M))
 IDS = set(re.findall(r"\b(?:HU\d\d|T\d\d)\b", BRUTO))
@@ -153,9 +153,9 @@ def hub(chave, t):
     falta = [x for x in crit if not coberto(x, bl, 0.6 if e["hu"] else 0.35)]
     c.append((20, 1 - len(falta) / max(1, len(crit)), "critérios das fontes ainda não cobertos: " + " // ".join(falta)[:900]))
     falta = [DECIDIDO[i] for i in e["dec"] if not coberto(DECIDIDO[i], blocos(sec.get("Regras", "")), 0.5)]
-    c.append((8, 1 - len(falta) / max(1, len(e["dec"])), "decisões (DECISOES.md §2) ausentes de Regras: " + " // ".join(falta)))
+    c.append((8, 1 - len(falta) / max(1, len(e["dec"])), "decisões (decisoes.md §2) ausentes de Regras: " + " // ".join(falta)))
     falta = [ABERTO[i] for i in e["aberto"] if not coberto(ABERTO[i], blocos(sec.get("Em aberto", "")), 0.5)]
-    c.append((8, 1 - len(falta) / max(1, len(e["aberto"])), "questões (DECISOES.md §3) ausentes de Em aberto: " + " // ".join(falta)))
+    c.append((8, 1 - len(falta) / max(1, len(e["aberto"])), "questões (decisoes.md §3) ausentes de Em aberto: " + " // ".join(falta)))
     cols = [(tb, k) for tb in e["tab"] for k in colunas(tb)]
     falta = [f"{a}.{b}" for a, b in cols if f"`{b}`" not in sec.get("Dados", "") and f"`{a}.{b}`" not in t]
     c.append((9, 1 - len(falta) / max(1, len(cols)), f"colunas do SQL ausentes de Dados: {falta[:30]}"))
@@ -187,8 +187,8 @@ def indice(t):
     rot = [r for r in rot if len(r) >= 3 and "](" in r[1]]
     fun = linhas_tabela(sec.get("Funcionalidades", ""))
     comp = [r for r in fun if re.search(r"\]\(\w+/[\w-]+/", r[0]) and len(r) >= 3 and all(len(x) > 14 for x in r[1:3])]
-    outras = ["DECISOES.md", "fluxo-de-trabalho.md", "glossario.md", "casos-de-uso.md", "telas/index.md", "fluxos/index.md",
-              "banco-de-dados.md", "ARQUITETURA.md", "DESIGN-SYSTEM.md", "HISTORIA-DE-USUARIO.md"]
+    outras = ["decisoes.md", "issues.md", "fluxo-de-trabalho.md", "glossario.md", "casos-de-uso.md", "telas/index.md", "fluxos/index.md",
+              "banco-de-dados.md", "arquitetura.md", "design-system.md", "historia-de-usuario.md"]
     falta = [o for o in outras if f"]({o}" not in t]
     return [(25, *tem_secoes(sec, SPEC["secoes_index"], 100)), (25, *liga_hubs(t)), (20, min(1, len(rot) / 14), f"{len(rot)} linhas de rota; o alvo é 14"),
             (15, min(1, len(comp) / len(SPEC["hubs"])), "linhas de Funcionalidades: link | o que cobre | pergunte sobre"),
@@ -207,7 +207,7 @@ def telas(t):
 def banco(t):
     ls = [" ".join(r) for r in linhas_tabela(t)]
     falta = [x for x in TABELAS if not any(f"`{x}`" in l and "](" in l and ".md" in l for l in ls)]
-    diag = len(set(re.findall(rf"{REV}/diagrams/(\d\d)-[\w-]+\.svg", t)))
+    diag = len(set(re.findall(r"banco/diagrams/(\d\d)-[\w-]+\.svg", t)))
     return [(75, 1 - len(falta) / len(TABELAS), f"tabelas sem linha com link para o hub: {falta}"), (25, min(1, diag / 6), f"{diag} de 6 diagramas da revisão ligados")]
 
 
@@ -222,6 +222,18 @@ def casos(t):
     falta = [h for h in HUS if not any(h in l and re.search(r"\]\(\w+/[\w-]+/[\w-]+\.md", l) for l in ls)]
     ators = [a for a in ("Administrador", "Controlador", "Participante") if a not in t]
     return [(70, 1 - len(falta) / len(HUS), f"histórias sem linha com link para o hub: {falta}"), (30, 1 - len(ators) / 3, f"atores ausentes: {ators}")]
+
+
+def pagina_issues(t):
+    ls = linhas_tabela(t)
+    vistas = [n for r in ls for n in re.findall(r'^<a id="i(\d+)"></a>', r[0])]
+    falta = sorted(ISSUES - set(vistas), key=int)
+    prem = [f"P{i}" for i in range(1, 16) if not any(f'<a id="p{i}"></a>' in r[0] and ".md" in r[-1] for r in ls)]
+    regra = [r for r in linhas_tabela(secoes(t).get("Issues com regra de negócio", ""))[1:] if len(r) >= 5]
+    boas = [r for r in regra if any(excerto_ok(x) for x in excertos(r[2])) and re.match(r"(Em vigor|Mudou em parte|Substituída|Em aberto)", r[3]) and ".md" in r[4]]
+    return [(40, (1 - len(falta) / len(ISSUES)) * (len(vistas) == len(set(vistas))), f"issues sem linha (ou repetidas): {falta}"),
+            (25, 1 - len(prem) / 15, f"premissas sem linha com âncora e link: {prem}"),
+            (35, len(boas) / max(1, len(regra)), "linhas sem trecho literal, situação ou link: " + ", ".join(re.sub("<[^>]+>|\\(.*?\\)", "", r[0]) for r in regra if r not in boas))]
 
 
 def trabalho(t):
@@ -261,7 +273,7 @@ def notas():
     n = {f"{h}/{h.split('/')[1]}.md": (3, lambda t, h=h: hub(h, t)) for h in SPEC["hubs"]}
     n |= {f"{d}/{d}.md": (2, lambda t, d=d: dominio(d, t)) for d in SPEC["dominios"]}
     n |= {f"fluxos/{f}.md": (1.5, fluxo) for f in SPEC["fluxos"]}
-    n |= {"index.md": (6, indice), "telas/index.md": (3, telas), "banco-de-dados.md": (3, banco), "glossario.md": (3, glossario),
+    n |= {"index.md": (6, indice), "telas/index.md": (3, telas), "banco-de-dados.md": (3, banco), "glossario.md": (3, glossario), "issues.md": (3, pagina_issues),
           "casos-de-uso.md": (3, casos), "fluxo-de-trabalho.md": (3, trabalho), "fluxos/index.md": (1, indice_fluxos)}
     return n
 
@@ -271,7 +283,7 @@ def notas():
 def portoes(prefixos):
     p = {}
     h = hashlib.sha256()
-    for f in sorted([DOCS / x for x in FONTES if x != "DECISOES.md"] + [x for x in (DOCS / REV).rglob("*") if x.is_file() and not x.name.startswith("brief-uc")]):
+    for f in sorted([DOCS / x for x in FONTES if x != "decisoes.md"] + [x for d in REVISAO for x in (DOCS / d).rglob("*") if x.is_file() and not x.name.startswith("brief-uc")]):
         h.update(f.name.encode() + f.read_bytes())
     fixo = (AQUI / "fontes.sha256")
     if fixo.exists() and ler(fixo).strip() != h.hexdigest():

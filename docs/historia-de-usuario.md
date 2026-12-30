@@ -1,6 +1,6 @@
 # Histórias de usuário
 
-> **Leia antes:** estas histórias são de 28/10/2026. As issues e a reunião de 10/12 são mais novas e mudaram parte das regras. O que está valendo fica em [DECISOES.md](DECISOES.md). Os trechos já atualizados têm uma nota com o número da issue.
+> **Leia antes:** estas histórias são de 28/10/2026. As issues e a reunião de 10/12 são mais novas e mudaram parte das regras. O que está valendo fica em [decisoes.md](decisoes.md). Os trechos já atualizados têm uma nota com o número da issue.
 
 ## HU01 — Login
 

@@ -9,7 +9,7 @@ id: inventario
 
 ## Passos
 
-O Controlador de estoque confere um local, e as diferenças viram ajustes. O Administrador também pode fazer a conferência. A [issue #1](https://github.com/SouJavaBrasilia/SesiLab/issues/1) punha este fluxo na fase 2; hoje o protótipo já tem as telas. A [reunião de 10/12](../Resumo%20da%20reuni%C3%A3o%20%E2%80%93%20Projeto%20SESILAB.md#6-inventário) comenta conferências aproximadamente anuais. O banco citado abaixo é uma proposta em revisão.
+O Controlador de estoque confere um local, e as diferenças viram ajustes. O Administrador também pode fazer a conferência. A [issue #1](https://github.com/SouJavaBrasilia/SesiLab/issues/1) punha este fluxo na fase 2; hoje o protótipo já tem as telas. A [reunião de 10/12](../resumo-da-reuniao-projeto-sesilab.md#6-inventário) comenta conferências aproximadamente anuais. O banco citado abaixo é uma proposta em revisão.
 
 | # | Passo | Tela | Regra |
 |---|---|---|---|
@@ -30,8 +30,8 @@ O motivo depende da origem do ajuste ([RN-EST-AJUSTE-17](../estoque/ajuste-baixa
 
 ## Em aberto
 
-- **Último inventário.** [DECISOES §3](../DECISOES.md#3-em-aberto-não-inventar) diz que o campo "Só aparece em Novo item". A tela `Inventário · Concluído` diz que a data da conferência aparece em cada item. A [reunião](../Resumo%20da%20reuni%C3%A3o%20%E2%80%93%20Projeto%20SESILAB.md#6-inventário) também pede alerta de item sem conferência há muito tempo. Pergunte ao time na issue.
-- **Conferência de patrimônio.** No [banco proposto](../2026-12-23-review-bruno/banco-de-dados.sql), `inventario_item` não tem coluna para a peça. Um ajuste sem lote exigiria a peça ([RN-EST-INVENTARIO-11](../estoque/inventario/inventario.md#rn-est-inventario-11)). As fontes não dizem como conferir patrimônio. Pergunte ao time na issue.
+- **Último inventário.** [DECISOES §3](../decisoes.md#3-em-aberto-não-inventar) diz que o campo "Só aparece em Novo item". A tela `Inventário · Concluído` diz que a data da conferência aparece em cada item. A [reunião](../resumo-da-reuniao-projeto-sesilab.md#6-inventário) também pede alerta de item sem conferência há muito tempo. Pergunte ao time na issue.
+- **Conferência de patrimônio.** No [banco proposto](../banco/banco-de-dados.sql), `inventario_item` não tem coluna para a peça. Um ajuste sem lote exigiria a peça ([RN-EST-INVENTARIO-11](../estoque/inventario/inventario.md#rn-est-inventario-11)). As fontes não dizem como conferir patrimônio. Pergunte ao time na issue.
 - **Concluir com itens pendentes.** As fontes não dizem se é permitido, nem o que acontece com o item não contado. Pergunte ao time na issue.
 - **Movimentação durante a conferência.** As fontes não dizem o que acontece se o saldo mudar antes da conclusão. Pergunte ao time na issue.
 - **Início pelo QR Code.** A [issue #1](https://github.com/SouJavaBrasilia/SesiLab/issues/1) cita a leitura do QR do armário. As telas de conferência não mostram essa ação. Pergunte ao time na issue.

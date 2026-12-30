@@ -6,7 +6,7 @@ type: referencia
 
 [Índice](index.md)
 
-Cada história de usuário de [HISTORIA-DE-USUARIO.md](HISTORIA-DE-USUARIO.md) aponta para o hub que descreve a regra atual. Onde a história ficou antiga, vale o hub e a nota de atualização dele.
+Cada história de usuário de [historia-de-usuario.md](historia-de-usuario.md) aponta para o hub que descreve a regra atual. Onde a história ficou antiga, vale o hub e a nota de atualização dele.
 
 ## Atores
 

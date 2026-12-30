@@ -27,4 +27,4 @@ O domínio Painel reúne a leitura do estoque e das oficinas em dois hubs. O de 
 
 As telas do domínio não têm tabela própria no banco proposto: alertas, indicadores e totais são calculados a partir de itens, locais, saldos, lotes, movimentações, agendamentos, oficinas e tentativas bloqueadas. Por isso, mudanças nesses cadastros e nas movimentações aparecem no painel e nos relatórios.
 
-O painel T14 leva à entrada, à transferência, à baixa e ao agendamento; os relatórios e a tela de tentativas bloqueadas levam de volta ao painel de alertas e às telas de estoque. Os limites de estoque baixo e crítico e a comparação do estoque mínimo ainda estão em aberto nas fontes; pergunte ao time na issue e veja [DECISOES.md](../DECISOES.md#3-em-aberto-não-inventar).
+O painel T14 leva à entrada, à transferência, à baixa e ao agendamento; os relatórios e a tela de tentativas bloqueadas levam de volta ao painel de alertas e às telas de estoque. Os limites de estoque baixo e crítico e a comparação do estoque mínimo ainda estão em aberto nas fontes; pergunte ao time na issue e veja [decisoes.md](../decisoes.md#3-em-aberto-não-inventar).
